@@ -799,7 +799,13 @@ const PORTS = [
   {p:'3306', s:'MySQL', t:'TCP', n:'Database MySQL / MariaDB.'},
   {p:'3389', s:'RDP', t:'TCP', n:'Desktop remoto di Windows. Molto attaccato.', risk:1},
   {p:'5432', s:'PostgreSQL', t:'TCP', n:'Database PostgreSQL.'},
-  {p:'5985 / 5986', s:'WinRM', t:'TCP', n:'Gestione remota Windows (Invoke-Command).'}
+  {p:'5985 / 5986', s:'WinRM', t:'TCP', n:'Gestione remota Windows (Invoke-Command).'},
+  {p:'135', s:'RPC', t:'TCP', n:'RPC Endpoint Mapper su Windows: molto enumerato, spesso filtrato.'},
+  {p:'873', s:'rsync', t:'TCP', n:'Sincronizzazione file: a volte accessibile senza password.'},
+  {p:'6379', s:'Redis', t:'TCP', n:'Database in memoria: se senza password, accesso diretto.'},
+  {p:'7680', s:'WUDO', t:'TCP', n:'Windows Update Delivery Optimization (peer-to-peer tra PC).'},
+  {p:'8000', s:'HTTP-alt', t:'TCP', n:'Web alternativo/di sviluppo (server Python, pannelli).'},
+  {p:'27017', s:'MongoDB', t:'TCP', n:'Database NoSQL: se esposto senza auth, dati leggibili.'}
 ];
 
 function mountPorts(stage, cfg){

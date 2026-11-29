@@ -213,3 +213,17 @@ main h2{font-family:var(--f-display);font-weight:600;font-size:24px;margin:0;tex
 .sresults .stx strong{display:block;font-size:15px;line-height:1.3}
 .sresults .stx span{font-size:13px;color:var(--muted);line-height:1.4}
 .snomatch{padding:10px 12px;font-size:14px;color:var(--muted)}
+
+/* Schede-nota (riferimenti testuali convertiti dagli appunti) */
+.nota{font-size:15px;line-height:1.65;max-width:70ch}
+.nota h5{font-family:var(--f-display);font-weight:600;font-size:17px;color:var(--accent);margin:18px 0 6px}
+.nota h6{font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--ink);margin:14px 0 4px}
+.nota p{margin:8px 0}
+.nota ul,.nota ol{margin:8px 0;padding-left:22px}
+.nota li{margin:3px 0}
+.nota code{font-family:var(--f-mono);font-size:13px;background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:1px 5px}
+.nota blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;color:var(--muted)}
+.nota hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.nota table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.nota th,.nota td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.nota th{background:var(--accent-soft);color:var(--ink);font-family:var(--f-display);font-weight:600}

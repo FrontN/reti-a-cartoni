@@ -737,3 +737,8 @@ function mountQuiz(stage, cfg){
 }
 
 // Comandi Linux: scheda di riferimento con ricerca. Riempita a mano man mano.
+
+function mountNota(stage, cfg){
+  stage.innerHTML = '<div class="nota">' + (cfg.body || '') + '</div>';
+  return () => {};
+}
