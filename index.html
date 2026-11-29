@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reti a cartoni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<section class="landing" id="landing" aria-label="Copertina">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Percorso di studio · cybersecurity</div>
+      <h1>Reti a cartoni</h1>
+      <p class="lead">Come funzionano davvero reti, web, sistemi operativi e sicurezza, spiegati con personaggi che si passano pacchetti. Un passo alla volta, con voci e narratore.</p>
+      <div class="bar">
+        <button class="ctl primary" id="go-first">Inizia dal primo</button>
+        <button class="ctl" id="go-index">Scegli un’animazione</button>
+      </div>
+      <div class="hsearch">
+        <input id="landing-search" type="search" placeholder="Cerca: nmap, DNS, porta 443, privilege escalation…" autocomplete="off" aria-label="Cerca nell'artefatto" aria-controls="search-results" aria-expanded="false">
+        <ul id="search-results" class="sresults" role="listbox" hidden></ul>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="scene" id="hero-scene" aria-hidden="true"></div>
+  </div>
+
+  <div>
+    <h2 class="sec-h">Le quattro aree</h2>
+    <div class="cats" id="cats"></div>
+  </div>
+
+  <div>
+    <h2 class="sec-h">Ultime aggiunte</h2>
+    <ul class="recent" id="recent"></ul>
+  </div>
+
+  <div class="how">
+    <div><b>Avanti, passo per passo</b><p>Ogni animazione è divisa in passi. Leggi la didascalia e vai avanti quando sei pronto.</p></div>
+    <div><b>Guarda tutto</b><p>Se vuoi solo ripassare, l’animazione scorre da sola dall’inizio alla fine.</p></div>
+    <div><b>Audio a scelta</b><p>Effetti, voci dei personaggi e narratore si accendono e spengono quando vuoi.</p></div>
+  </div>
+</section>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <button class="homebtn" id="go-home">← Copertina</button>
+    <h1>Reti a cartoni</h1>
+    <p>Le animazioni create in chat, raccolte in un solo posto e ordinate come un percorso di studio: reti, web, sistemi operativi e sicurezza.</p>
+    <div class="voicebox">
+      <label class="lab" for="voice-pick">Voce del narratore</label>
+      <select id="voice-pick"><option>Caricamento voci…</option></select>
+      <button class="ctl tog" id="voice-test">Prova la voce</button>
+      <p class="vhint" id="voice-hint"></p>
+    </div>
+  </header>
+  <div class="grid">
+    <nav id="index" aria-label="Indice delle animazioni"></nav>
+    <main id="player" aria-live="polite"></main>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/anims/reti.js"></script>
+<script src="js/anims/web.js"></script>
+<script src="js/anims/sistemi.js"></script>
+<script src="js/anims/sicurezza.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
