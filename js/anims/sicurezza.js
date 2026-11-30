@@ -536,5 +536,24 @@ ANIMS.push(
       async s => { s.cap(`Anche le risposte tornano passando dall\'attaccante: Router → Attaccante → Vittima. È letteralmente «l\'uomo nel mezzo»: vede e può perfino modificare il traffico.`); s.kind(`risposta`,'ok'); s.at('R'); await s.move('A'); s.say('A',`e inoltro…`); await s.move('V'); },
       async s => { s.cap(`La difesa: con HTTPS i dati sono cifrati, quindi l\'attaccante vede CHE parli con un sito ma non COSA scrivi. Aiutano anche lo switch con Dynamic ARP Inspection e reti segmentate. E, come sempre: solo su reti di palestra o autorizzate.`); s.quiet(); s.show(false); }
     ]
+  },
+  {
+    id:'revshell-anim', cat:'Sicurezza', title:'Reverse shell: ribaltare la connessione', summary:'Perchè è il bersaglio a richiamare te, e non il contrario', created:'30 novembre 2026',
+    zones:[],
+    actors:[
+      {id:'A', type:'computer', x:120, name:'Tu (attaccante)', sub:'il tuo PC'},
+      {id:'T', type:'server', x:560, name:'Bersaglio', color:'coral', mask:true, sub:'ha una vulnerabilità'}
+    ],
+    legend:['ping','drop','att'],
+    start:`Hai trovato un modo per eseguire un comando sul bersaglio: come lo trasformi in una shell comoda? Premi «Avanti».`,
+    steps:[
+      async s => { s.cap(`L\'istinto sarebbe: mi connetto IO al bersaglio e mi apro una shell (bind shell). Proviamo: una connessione in ENTRATA verso di lui.`); s.kind(`mi connetto a te`,'ping'); s.at('A'); s.show(true); await s.move('T'); },
+      async s => { s.cap(`Problema: quasi sempre il firewall del bersaglio blocca le connessioni in ENTRATA dall\'esterno. La bind shell non arriva.`); s.kind(`bloccata`,'drop'); s.say('T',`firewall: in entrata no`); await s.wait(600); s.show(false); s.say('T'); },
+      async s => { s.cap(`L\'idea della reverse shell: ribaltare la direzione. Le connessioni in USCITA dal bersaglio, invece, di solito il firewall le lascia passare (come quando naviga sul web).`); s.sub('A','pronto a ricevere'); },
+      async s => { s.cap(`Primo passo: sul TUO PC apri un listener con ncat, in ascolto su una porta, es. 4444. Resti lì ad aspettare.`); s.say('A',`nc -lvnp 4444`); s.sub('A','in ascolto sulla 4444'); },
+      async s => { s.cap(`Secondo passo: sfruttando la vulnerabilità fai eseguire al bersaglio un payload che dice: «connettiti all\'IP dell\'attaccante sulla 4444 e dagli una shell».`); s.kind(`payload`,'att'); s.at('A'); s.show(true); await s.move('T'); s.say('T',`eseguo il payload...`); },
+      async s => { s.cap(`Ecco il ribaltamento: ora è il BERSAGLIO a connettersi a TE (connessione in uscita, che passa il firewall). La sua shell arriva al tuo listener.`); s.kind(`shell in arrivo`,'att'); s.at('T'); s.say('T'); await s.move('A'); s.say('A',`shell ricevuta!`); },
+      async s => { s.cap(`Da ora i comandi che digiti nel tuo terminale girano sul bersaglio: sei dentro. Difesa: filtrare anche il traffico in USCITA (egress filtering), EDR e monitoraggio. Solo su macchine di palestra o autorizzate.`); s.quiet(); s.at('A'); }
+    ]
   }
 );
