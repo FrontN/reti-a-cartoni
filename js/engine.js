@@ -803,3 +803,63 @@ function mountSqli(stage, cfg){
   reset();
   return () => { run++; AUDIO.stop(); };
 }
+
+function mountLfi(stage, cfg){
+  let run = 0, busy = false, i = 0;
+  stage.innerHTML = `
+  <div class="esclev" id="lf-badge">pagina: home</div>
+  <div id="lf-rows">
+    <div class="snfrow on" data-r="url"><div class="l">L'URL che visiti</div><div class="v" id="lf-url">http://sito/index.php?page=home.php</div></div>
+    <div class="snfrow on" data-r="srv"><div class="l">Cosa fa il server (PHP)</div><div class="v" id="lf-srv">include("home.php")</div></div>
+    <div class="snfrow on" data-r="out"><div class="l">Cosa compare nella pagina</div><div class="v" id="lf-out">&mdash; premi Avanti &mdash;</div></div>
+  </div>
+  <p class="cap"></p>
+  <div class="bar">
+    <button class="ctl primary" id="${cfg.id}-next">Avanti</button>
+    <button class="ctl" id="${cfg.id}-all">Guarda tutto</button>
+    <button class="ctl" id="${cfg.id}-reset">Ricomincia</button>
+    <span class="count"></span>
+  </div>
+  <div class="bar audio">
+    <span class="lab">Audio</span>
+    <button class="ctl tog" id="${cfg.id}-sfx">Effetti sonori</button>
+    <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
+  </div>`;
+  const q = s => stage.querySelector(s);
+  const cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next'), badge = q('#lf-badge');
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
+  const setCap = t => { cap.textContent = t; AUDIO.narrate(t); };
+  const setBadge = (t, cls) => { badge.textContent = t; badge.className = 'esclev' + (cls ? ' ' + cls : ''); };
+  const steps = [
+    async () => { setCap('Molti siti caricano le loro sotto-pagine passando il nome in un parametro dell\'URL, come ?page=home.php. Premi Avanti per vedere cosa succede dietro le quinte.'); AUDIO.pop(); },
+    async () => { setCap('Uso normale: chiedi page=home.php, il server fa include("home.php") e ti mostra la home. Fin qui tutto regolare.'); q('#lf-out').textContent = '(contenuto della pagina home)'; q('[data-r="out"]').classList.add('clear'); setBadge('pagina: home', 'user'); AUDIO.pop(); },
+    async () => { setCap('Il difetto: il server passa il tuo parametro dritto a include(), SENZA controllare che sia davvero una pagina del sito. Qualsiasi percorso gli dai, lui prova ad aprirlo.'); q('[data-r="out"]').classList.remove('clear'); q('#lf-out').textContent = '—'; setBadge('nessun controllo su page', ''); },
+    async () => { setCap('Path traversal: al posto della pagina scrivi ../../../../etc/passwd . Ogni ../ risale di una cartella, finché arrivi alla radice e poi scendi in /etc/passwd.'); q('#lf-url').textContent = 'http://sito/index.php?page=../../../../etc/passwd'; q('#lf-srv').textContent = 'include("../../../../etc/passwd")'; AUDIO.pop(); },
+    async () => { setCap('Il server legge quel file e lo stampa nella pagina: ora vedi /etc/passwd, cioè l\'elenco degli utenti del sistema. Hai letto un file interno dal di fuori.'); q('#lf-out').innerHTML = '<span style="color:#D85A30">root:x:0:0:root:/root:/bin/bash<br>www-data:x:33:33:/var/www:/usr/sbin/nologin<br>…</span>'; q('[data-r="out"]').classList.add('enc'); setBadge('LETTO: /etc/passwd ✓', 'root'); },
+    async () => { setCap('Su Windows funziona uguale, puntando ad altri file: ..\\..\\..\\Windows\\System32\\drivers\\etc\\hosts . E la LFI non si ferma alla lettura: con qualche trucco (log poisoning, wrapper php) può diventare esecuzione di codice (RCE).'); q('#lf-url').textContent = 'http://sito/index.php?page=..\\..\\..\\Windows\\...\\etc\\hosts'; q('#lf-srv').textContent = 'include(...)'; q('#lf-out').innerHTML = '<span style="color:#D85A30">(contenuto del file hosts di Windows)</span>'; },
+    async () => { setCap('La difesa: non passare mai input dell\'utente dritto a include(); accetta solo una lista chiusa di pagine valide (whitelist) e valida il parametro. Prova tutto questo solo su siti tuoi o autorizzati.'); q('[data-r="out"]').classList.remove('enc'); q('#lf-url').textContent = 'whitelist: page ∈ {home, about, contact}'; q('#lf-srv').textContent = 'if (!consentita(page)) blocca();'; q('#lf-out').innerHTML = '<span style="color:#0F6E56">percorso rifiutato → niente file interni</span>'; q('[data-r="out"]').classList.add('clear'); setBadge('con la difesa: bloccato', 'user'); }
+  ];
+  const upd = () => { cnt.textContent = 'Passo ' + i + ' di ' + steps.length; nextBtn.textContent = i >= steps.length ? 'Fine' : 'Avanti'; };
+  async function next(){ if (busy || i >= steps.length) return; busy = true; const id = run; await steps[i](); await AUDIO.idle(); if (id !== run) return; i++; busy = false; upd(); }
+  async function all(){ if (busy) return; if (i >= steps.length) reset(); const id = run; while (i < steps.length && id === run) { await next(); await wait(1600); } }
+  function reset(){
+    AUDIO.stop(); run++; busy = false; i = 0;
+    q('[data-r="out"]').classList.remove('enc','clear');
+    q('#lf-url').textContent = 'http://sito/index.php?page=home.php';
+    q('#lf-srv').textContent = 'include("home.php")';
+    q('#lf-out').textContent = '— premi Avanti —';
+    setBadge('pagina: home', '');
+    setCap('Come un parametro dell\'URL può far leggere i file interni del server. Premi «Avanti».'); upd();
+  }
+  nextBtn.onclick = next;
+  q('#' + cfg.id + '-all').onclick = all;
+  q('#' + cfg.id + '-reset').onclick = reset;
+  ['sfx','narr'].forEach(k => {
+    const b = q('#' + cfg.id + '-' + k);
+    const set = () => b.setAttribute('aria-pressed', AUDIO[k] ? 'true' : 'false');
+    set();
+    b.onclick = () => { AUDIO[k] = !AUDIO[k]; try { localStorage.setItem('rac-' + k, AUDIO[k] ? '1' : '0'); } catch(e) {} if (!AUDIO[k] && k !== 'sfx') AUDIO.stop(); if (AUDIO[k] && k === 'sfx') AUDIO.pop(); set(); };
+  });
+  reset();
+  return () => { run++; AUDIO.stop(); };
+}

@@ -230,5 +230,9 @@ ANIMS.push(
   {
     id:"sqli-anim", cat:"Web", title:"SQL injection: bypassare un login", summary:"Un apice e due trattini che annullano il controllo della password", created:"30 novembre 2026",
     mount: mountSqli
+  },
+  {
+    id:"lfi-anim", cat:"Web", title:"LFI: risalire fino ai file del server", summary:"I ../ nel parametro URL che arrivano a /etc/passwd", created:"30 novembre 2026",
+    mount: mountLfi
   }
 );
