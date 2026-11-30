@@ -234,5 +234,9 @@ ANIMS.push(
   {
     id:"lfi-anim", cat:"Web", title:"LFI: risalire fino ai file del server", summary:"I ../ nel parametro URL che arrivano a /etc/passwd", created:"30 novembre 2026",
     mount: mountLfi
+  },
+  {
+    id:"ssti-anim", cat:"Web", title:"SSTI: quando il sito calcola {{7*7}}", summary:"Dal test {{7*7}}=49 fino all'esecuzione di codice", created:"30 novembre 2026",
+    mount: mountSsti
   }
 );
