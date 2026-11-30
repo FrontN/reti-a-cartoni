@@ -742,3 +742,64 @@ function mountNota(stage, cfg){
   stage.innerHTML = '<div class="nota">' + (cfg.body || '') + '</div>';
   return () => {};
 }
+
+function mountSqli(stage, cfg){
+  let run = 0, busy = false, i = 0;
+  stage.innerHTML = `
+  <div class="esclev" id="sq-badge">Form di login</div>
+  <div id="sq-rows">
+    <div class="snfrow on" data-r="in"><div class="l">Quello che scrivi nel form</div><div class="v" id="sq-in">utente: anna &middot; password: 1234</div></div>
+    <div class="snfrow on" data-r="q"><div class="l">La query che il sito costruisce</div><div class="v" id="sq-q">SELECT * FROM users WHERE username='anna' AND password='1234'</div></div>
+    <div class="snfrow on" data-r="res"><div class="l">Risultato</div><div class="v" id="sq-res">&mdash; premi Avanti &mdash;</div></div>
+  </div>
+  <p class="cap"></p>
+  <div class="bar">
+    <button class="ctl primary" id="${cfg.id}-next">Avanti</button>
+    <button class="ctl" id="${cfg.id}-all">Guarda tutto</button>
+    <button class="ctl" id="${cfg.id}-reset">Ricomincia</button>
+    <span class="count"></span>
+  </div>
+  <div class="bar audio">
+    <span class="lab">Audio</span>
+    <button class="ctl tog" id="${cfg.id}-sfx">Effetti sonori</button>
+    <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
+  </div>`;
+  const q = s => stage.querySelector(s);
+  const cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next'), badge = q('#sq-badge');
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
+  const setCap = t => { cap.textContent = t; AUDIO.narrate(t); };
+  const setBadge = (t, cls) => { badge.textContent = t; badge.className = 'esclev' + (cls ? ' ' + cls : ''); };
+  const setQ = (html, enc) => { const e = q('#sq-q'); e.innerHTML = html; q('[data-r="q"]').classList.toggle('enc', !!enc); };
+  const steps = [
+    async () => { setCap('Quando fai login, il sito prende quello che scrivi e lo infila in una query SQL che chiede al database: esiste un utente con QUESTO nome E QUESTA password?'); AUDIO.pop(); },
+    async () => { setCap('Password giusta: la query trova 1 riga, quindi ti fa entrare. Tutto regolare.'); q('#sq-res').textContent = '1 riga trovata → accesso consentito'; q('[data-r="res"]').classList.add('clear'); setBadge('Accesso: utente anna', 'user'); AUDIO.pop(); },
+    async () => { setCap('Password sbagliata: nessuna riga corrisponde, quindi accesso negato. Fin qui il login funziona come deve.'); q('#sq-in').textContent = 'utente: anna · password: xxxx'; setQ("SELECT * FROM users WHERE username='anna' AND password='xxxx'"); q('#sq-res').textContent = '0 righe → accesso negato'; q('[data-r="res"]').classList.remove('clear'); q('[data-r="res"]').classList.add('enc'); setBadge('Accesso: negato', ''); },
+    async () => { setCap('Il difetto: quello che scrivi finisce DIRETTAMENTE nella query, senza controlli. E se al posto del nome scrivessi del codice SQL?'); q('[data-r="res"]').classList.remove('enc'); q('#sq-res').textContent = '—'; setBadge('E se inietto codice?', ''); },
+    async () => { setCap("Nel campo utente scrivi:  admin'--  . L'apice chiude la stringa del nome, e i due trattini -- commentano (cioè cancellano) tutto il resto della riga."); q('#sq-in').textContent = "utente: admin'--   · password: (qualsiasi)"; setQ("SELECT * FROM users WHERE username='admin'<mark>'-- ' AND password='...'</mark>", false); AUDIO.pop(); },
+    async () => { setCap('La parte commentata sparisce: il controllo della password non viene più eseguito. Resta solo: trova l\'utente admin. Il database lo trova ed entri come admin, senza conoscere la password.'); setQ("SELECT * FROM users WHERE username='admin'"); q('#sq-res').textContent = '1 riga (admin) → accesso come AMMINISTRATORE'; q('[data-r="res"]').classList.add('clear'); setBadge('Accesso: ADMIN ✓ (bypass)', 'root'); },
+    async () => { setCap("Variante classica:  ' OR '1'='1  . Aggiunge una condizione sempre vera, quindi la query torna comunque delle righe. La difesa vera: query parametrizzate (prepared statement) e validazione dell'input, che tengono separati i dati dal codice SQL. Solo su siti tuoi o autorizzati."); setQ("... WHERE username='' OR '1'='1' AND password='...'"); q('#sq-res').textContent = "'1'='1' è sempre vero → la query restituisce righe"; }
+  ];
+  const upd = () => { cnt.textContent = 'Passo ' + i + ' di ' + steps.length; nextBtn.textContent = i >= steps.length ? 'Fine' : 'Avanti'; };
+  async function next(){ if (busy || i >= steps.length) return; busy = true; const id = run; await steps[i](); await AUDIO.idle(); if (id !== run) return; i++; busy = false; upd(); }
+  async function all(){ if (busy) return; if (i >= steps.length) reset(); const id = run; while (i < steps.length && id === run) { await next(); await wait(1600); } }
+  function reset(){
+    AUDIO.stop(); run++; busy = false; i = 0;
+    q('[data-r="res"]').classList.remove('enc','clear');
+    q('#sq-in').textContent = 'utente: anna · password: 1234';
+    setQ("SELECT * FROM users WHERE username='anna' AND password='1234'");
+    q('#sq-res').textContent = '— premi Avanti —';
+    setBadge('Form di login', '');
+    setCap('Come un apice e due trattini possono far saltare un login. Premi «Avanti».'); upd();
+  }
+  nextBtn.onclick = next;
+  q('#' + cfg.id + '-all').onclick = all;
+  q('#' + cfg.id + '-reset').onclick = reset;
+  ['sfx','narr'].forEach(k => {
+    const b = q('#' + cfg.id + '-' + k);
+    const set = () => b.setAttribute('aria-pressed', AUDIO[k] ? 'true' : 'false');
+    set();
+    b.onclick = () => { AUDIO[k] = !AUDIO[k]; try { localStorage.setItem('rac-' + k, AUDIO[k] ? '1' : '0'); } catch(e) {} if (!AUDIO[k] && k !== 'sfx') AUDIO.stop(); if (AUDIO[k] && k === 'sfx') AUDIO.pop(); set(); };
+  });
+  reset();
+  return () => { run++; AUDIO.stop(); };
+}
