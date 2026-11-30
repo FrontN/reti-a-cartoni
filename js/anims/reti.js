@@ -5,7 +5,7 @@ ANIMS.push(
     mount: mountPorts
   },
   {
-    id:'comandi-cisco', cat:'Comandi Cisco', title:'Comandi Cisco (Packet Tracer)', summary:'La CLI di router e switch: VLAN, trunk, router on a stick, DHCP', created:'26 novembre 2026',
+    id:'comandi-cisco', cat:'Comandi Cisco', title:'Comandi Cisco (Packet Tracer)', summary:'La CLI di router e switch: VLAN, trunk, router on a stick, DHCP, port security, rotte statiche', created:'26 novembre 2026',
     mount: mountCommands, data: CISCOCOMMANDS, prompt: '#'
   },
   {
@@ -367,6 +367,50 @@ ANIMS.push(
       async s => { s.cap('Terzo pezzo, sui PC: ognuno deve avere come default gateway il .1 della sua rete — 192.168.10.1 per la VLAN 10, 192.168.20.1 per la VLAN 20. È la porta d’uscita verso il router. (Col DHCP sul router, questo gliela consegna in automatico.)'); s.at('P1'); s.sub('P1','gateway 192.168.10.1'); s.sub('P2','gateway 192.168.20.1'); s.say('P1','so da dove uscire'); },
       async s => { s.cap('La prova del nove: rifai il ping da PC1 (VLAN 10) a PC2 (VLAN 20). Stavolta risponde! Il traffico sale allo switch, passa dal trunk al router, il router lo gira dall’altra sottointerfaccia e lo riporta giù nella VLAN 20.'); s.kind('ping 192.168.20.10','ping'); s.at('P1'); s.show(true); await s.move('W'); await s.move('R'); s.say('R','faccio da vigile tra le VLAN'); await s.move('P2'); s.say('P2','Reply!'); s.kind('reply','ok'); await s.move('P1'); },
       async s => { s.cap('Fatto: inter-VLAN routing. Due reti che prima erano isolate ora si parlano, e tutto passa da un solo cavo tra switch e router, dove il traffico viaggia etichettato. Nota: il primo ping a volte dà timeout per l’ARP che si sistema — rilancia e guarda dal secondo in poi.'); s.show(false); s.say('R','un cavo, due reti servite'); }
+    ]
+  },
+  {
+    id:'port-security', cat:'Reti', title:'Port security: la porta che riconosce il PC', summary:'Sticky MAC, l’intruso bloccato e la porta da riaprire: il laboratorio Packet Tracer', created:'30 novembre 2026',
+    zones:[],
+    actors:[
+      {id:'P', type:'computer', x:70, name:'PC giusto', sub:'Fa0/1 · VLAN 10'},
+      {id:'H', type:'computer', x:230, color:'coral', mask:true, name:'Intruso', sub:'MAC sconosciuto'},
+      {id:'W', type:'switch', x:420, name:'Switch 2960', sub:'port security su Fa0/1'},
+      {id:'R', type:'router', x:610, name:'Router', sub:'192.168.10.1'}
+    ],
+    legend:['ping','ok','drop'],
+    start:'Con le VLAN statiche la rete dipende dalla porta, non dal computer: chi attacca un cavo entra nella VLAN di quella presa. La port security fa sì che la porta accetti solo il PC che conosce. Premi «Avanti» per rifare il laboratorio.',
+    steps:[
+      async s => { s.cap('Sullo switch entri nella porta del PC (interface fa0/1) e accendi la protezione: switchport port-security. Poi maximum 1: su questa porta è ammesso un solo dispositivo.'); s.at('W'); s.sub('W','Fa0/1: max 1 MAC'); s.say('W','qui entra uno solo'); },
+      async s => { s.cap('mac-address sticky: lo switch impara DA SOLO il MAC del primo PC che parla e se lo «incolla» alla porta. violation shutdown: se arriva un MAC diverso, la porta si spegne.'); s.at('W'); s.sub('W','sticky + shutdown'); s.say('W','imparo il primo che parla'); },
+      async s => { s.cap('Il PC giusto fa un ping verso il gateway: è il suo primo traffico, e lo switch ne memorizza il MAC. Con show port-security interface fa0/1 vedi «Secure-up» e «Sticky MAC address 1».'); s.kind('ping 192.168.10.1','ping'); s.at('P'); s.show(true); await s.move('W'); s.say('W','MAC imparato: è lui'); await s.move('R'); s.kind('risposta','ok'); await s.move('W', 900); await s.move('P', 900); s.sub('P','MAC memorizzato'); },
+      async s => { s.cap('Arriva l’intruso: stacca il cavo del PC giusto e attacca il suo sulla Fa0/1. Al primo pacchetto (anche solo la richiesta DHCP) lo switch vede un MAC diverso da quello memorizzato.'); s.kind('DHCP request','ping'); s.at('H'); s.show(true); await s.move('W'); s.say('H','dammi un IP…'); },
+      async s => { s.cap('Violazione: la porta si spegne subito (pallino rosso). Il pacchetto non arriva al router, e sul PC compare «DHCP request failed». Lo show ora dice «Secure-shutdown» e il contatore delle violazioni sale a 1.'); s.kind('porta spenta','drop'); s.sub('W','Fa0/1: Secure-shutdown'); s.say('W','MAC sconosciuto: chiudo!'); await s.wait(900); s.show(false); },
+      async s => { s.cap('La porta NON si riapre da sola, nemmeno ricollegando il PC giusto. L’amministratore controlla chi ci ha provato e poi la riapre a mano: interface fa0/1, shutdown, no shutdown.'); s.quiet(); s.at('W'); s.sub('W','shutdown → no shutdown'); s.sub('H','scollegato'); s.say('W','riaperta dall’admin'); },
+      async s => { s.cap('Il PC giusto torna sulla Fa0/1 e il ping funziona di nuovo. Per proteggere tutte le porte dei PC usi interface range (es. fa0/1 - 4), mai sulle porte trunk. Le porte che non usi si spengono con shutdown. E alla fine: copy running-config startup-config.'); s.kind('ping 192.168.10.1','ping'); s.at('P'); s.show(true); await s.move('W'); s.sub('W','Fa0/1: Secure-up'); await s.move('R'); s.kind('risposta','ok'); await s.move('P', 1100); s.say('P','di nuovo in rete'); }
+    ]
+  },
+  {
+    id:'routing-statico', cat:'Reti', title:'Due router: rotte statiche e rotta di default', summary:'Ogni router conosce solo le sue reti: la strada va insegnata, all’andata e al ritorno', created:'30 novembre 2026',
+    zones:[],
+    actors:[
+      {id:'P1', type:'computer', x:70, name:'PC rete 1', sub:'192.168.1.x'},
+      {id:'R1', type:'router', x:250, name:'Router vecchio', sub:'reti 1 e 2 · S0/1/0 10.0.0.1'},
+      {id:'R2', type:'router', x:440, color:'teal', name:'Router nuovo', sub:'S0/1/0 10.0.0.2 · .3.1'},
+      {id:'P3', type:'computer', x:610, color:'amber', name:'PC rete 3', sub:'192.168.3.10'}
+    ],
+    legend:['ping','ok','drop','dhcp'],
+    start:'Una nuova rete, la 192.168.3.0, dietro un secondo router. I due router sono collegati da un cavo seriale con una piccola rete tutta loro, la 10.0.0.0/30. Premi «Avanti» per rifare il laboratorio.',
+    steps:[
+      async s => { s.cap('Il router 1941 ha solo due porte Gigabit, già usate. Si spegne, si inserisce il modulo HWIC-2T (due porte seriali, niente inserimento a caldo), si riaccende. Attenzione: spegnendo si perde la configurazione non salvata!'); s.at('R1'); s.sub('R1','+ HWIC-2T: Serial0/1/0'); s.say('R1','spento, scheda, riacceso'); },
+      async s => { s.cap('Cavo Serial DCE tra le due Serial0/1/0 (il nome dipende dallo slot: slot 1 → 0/1/x). Gli IP: 10.0.0.1 sul vecchio e 10.0.0.2 sul nuovo, mask 255.255.255.252. Dal lato DCE serve clock rate 64000. Dal router vecchio ping 10.0.0.2: funziona.'); s.kind('ping 10.0.0.2','ping'); s.at('R1'); s.show(true); await s.move('R2'); s.kind('risposta','ok'); await s.move('R1', 900); s.say('R2','collegamento ok'); },
+      async s => { s.cap('Ora il ping dal PC della rete 1 verso 192.168.3.10. Il router vecchio guarda la tabella (show ip route): conosce solo le reti attaccate alle sue porte, con la «C». La 192.168.3.0 non c’è, e il pacchetto viene buttato: «unreachable».'); s.kind('ping 192.168.3.10','ping'); s.at('P1'); s.show(true); await s.move('R1'); s.say('R1','rete 3? mai sentita'); s.kind('unreachable','drop'); await s.wait(800); s.show(false); },
+      async s => { s.cap('Glielo insegni con una rotta statica sul router vecchio: ip route 192.168.3.0 255.255.255.0 10.0.0.2. Si scrive la RETE (.0), non il gateway (.1). Nello show ip route compare «S 192.168.3.0/24 via 10.0.0.2».'); s.quiet(); s.at('R1'); s.sub('R1','S 192.168.3.0 via 10.0.0.2'); s.say('R1','rete 3? passo al 10.0.0.2'); },
+      async s => { s.cap('Il pacchetto ora arriva al PC della rete 3… ma la risposta deve tornare indietro, e il router nuovo non sa dove sia la rete 1. La strada va insegnata in tutte e due le direzioni.'); s.kind('ping','ping'); s.at('P1'); s.show(true); await s.move('R1'); await s.move('R2'); await s.move('P3'); s.kind('risposta','ok'); await s.move('R2', 900); s.say('R2','rete 1? non so dov’è'); s.kind('persa','drop'); await s.wait(800); s.show(false); },
+      async s => { s.cap('Sul router nuovo basta la rotta di default: ip route 0.0.0.0 0.0.0.0 10.0.0.1, cioè «tutto quello che non conosci, mandalo al router vecchio». È il gateway del router: show ip route mostra «Gateway of last resort is 10.0.0.1».'); s.quiet(); s.at('R2'); s.sub('R2','default → 10.0.0.1'); s.say('R2','il resto va al vecchio'); },
+      async s => { s.cap('Rifai il ping: andata con la rotta statica, ritorno con la rotta di default. Funziona! Il primo può andare in timeout per l’ARP: guarda dal secondo in poi.'); s.quiet(); s.kind('ping 192.168.3.10','ping'); s.at('P1'); s.show(true); await s.move('R1'); await s.move('R2'); await s.move('P3'); s.kind('risposta','ok'); await s.move('R2', 900); await s.move('R1', 900); await s.move('P1', 900); s.say('P1','rete 3 raggiunta!'); },
+      async s => { s.cap('DHCP per la rete 3: sul Server aggiungi un pool «Rete3» (gateway 192.168.3.1, inizio .10) con Add, non Save. Sul router nuovo, sulla Gig0/0, ip helper-address con l’IP del Server. Le rotte servono anche qui: la richiesta va al Server e l’offerta deve tornare.'); s.quiet(); s.kind('DHCP → Server','dhcp'); s.at('P3'); s.show(true); await s.move('R2'); s.say('R2','helper: giro al Server'); await s.move('R1'); s.kind('Offer 192.168.3.x','ok'); await s.move('R2', 900); await s.move('P3', 900); s.sub('P3','IP via DHCP'); },
+      async s => { s.cap('Riassunto: ogni router conosce solo le reti attaccate alle sue porte. Per le altre: ip route rete maschera prossimo-router. La strada serve all’andata e al ritorno, e il router in fondo alla catena può usare la rotta di default. Salva con copy running-config startup-config.'); s.show(false); s.quiet(); s.say('R1','andata e ritorno'); }
     ]
   },
   {
