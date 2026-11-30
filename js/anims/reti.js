@@ -5,7 +5,7 @@ ANIMS.push(
     mount: mountPorts
   },
   {
-    id:'comandi-cisco', cat:'Comandi Cisco', title:'Comandi Cisco (Packet Tracer)', summary:'La CLI di router e switch: VLAN, trunk, router on a stick, DHCP, port security, rotte statiche', created:'26 novembre 2026',
+    id:'comandi-cisco', cat:'Comandi Cisco', title:'Comandi Cisco (Packet Tracer)', summary:'La CLI di router e switch: VLAN, trunk, router on a stick, DHCP, port security, ACL, rotte statiche', created:'26 novembre 2026',
     mount: mountCommands, data: CISCOCOMMANDS, prompt: '#'
   },
   {
