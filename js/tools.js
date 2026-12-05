@@ -91,6 +91,7 @@ const COMMANDS = [
   {g:'Sistema e processi', c:'kill', d:'Chiude un processo dato il suo PID. Da solo chiede gentilmente (SIGTERM). Se è bloccato, kill -9 lo termina a forza (SIGKILL), ultima spiaggia. killall chiude per nome.', ex:'kill 4821   (o  kill -9 4821)'},
   {g:'Sistema e processi', c:'df', d:'Spazio libero sui dischi. Con -h in formato leggibile.', ex:'df -h'},
   {g:'Sistema e processi', c:'uname', d:'Informazioni sul sistema. uname -a dice tutto, kernel compreso.', ex:'uname -a'},
+  {g:'Sistema e processi', c:'lsb_release', d:'Dice QUALE distribuzione Linux e quale versione (Ubuntu 22.04, Debian 11, Kali...). lsb_release -a dà tutto, -d solo la descrizione in una riga. Mentre uname ti dà il kernel, questo ti dà la distro: insieme sono il modo pulito per sapere il sistema esatto e cercare exploit specifici per quella versione. Se il comando non c’è (spesso non è installato), le stesse info stanno in cat /etc/os-release (quasi sempre presente) o cat /etc/issue.', ex:'lsb_release -a   # se manca: cat /etc/os-release'},
   {g:'Sistema e processi', c:'systemctl', d:'Gestisce i servizi (systemd). status per lo stato, start/stop/restart per controllarli, enable per avviarli a ogni accensione. Di solito con sudo.', ex:'systemctl status ssh'},
   {g:'Sistema e processi', c:'journalctl', d:'Legge i log dei servizi di systemd. Con -u solo quelli di un servizio, con -f in tempo reale.', ex:'journalctl -u ssh'},
 
