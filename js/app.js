@@ -54,7 +54,7 @@ const CAT_INFO = {
   'Sicurezza': {c:'#D85A30', ex:'Triangolo CIA, firewall, malware, phishing, password'},
   'Comandi Linux': {c:'#534AB7', ex:'Scheda cercabile dei comandi del terminale, che cresce col corso'},
   'Comandi Windows': {c:'#185FA5', ex:'Prompt dei comandi e PowerShell, cercabili, con i corrispondenti Linux'},
-  'Comandi Cisco': {c:'#2F6FD6', ex:'La CLI di router e switch Cisco in Packet Tracer: VLAN, trunk, router on a stick, DHCP e rotte'},
+  'Comandi Cisco': {c:'#2F6FD6', ex:'La CLI di router e switch Cisco in Packet Tracer: VLAN, trunk, router on a stick, DHCP, ACL, rotte e NAT'},
   'Programmazione': {c:'#C65D9E', ex:'Python: funzioni, strutture dati, OOP, moduli e progetti'},
   'Algoritmi': {c:'#2BA7A0', ex:'Pensare in algoritmi: complessità, ricorsione, esercizi'},
   'Porte': {c:'#0F6E56', ex:'Le porte comuni e i loro servizi, cercabili, con i rischi segnalati'}
