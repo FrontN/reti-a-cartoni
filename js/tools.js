@@ -479,13 +479,14 @@ function mountChain(stage, cfg){
   stage.innerHTML = `
   <div class="esclev" id="ch-lev">Fuori dalla macchina</div>
   <div id="ch-rows">
-    <div class="snfrow" data-r="scan"><div class="l">1 \u00b7 nmap -sV -p-</div><div class="v">servizio e VERSIONE esatta: vsftpd 2.3.4</div></div>
-    <div class="snfrow" data-r="cve"><div class="l">2 \u00b7 cerca il CVE</div><div class="v">vulnerabilit\u00e0 nota di quella versione: CVE-2011-2523 (backdoor)</div></div>
-    <div class="snfrow" data-r="ss"><div class="l">3 \u00b7 searchsploit vsftpd 2.3.4</div><div class="v">su Exploit-DB c\u2019\u00e8 gi\u00e0 un exploit pronto</div></div>
-    <div class="snfrow" data-r="args"><div class="l">4 \u00b7 leggi gli argomenti</div><div class="v">head exploit.py \u00b7 python2 exploit.py \u00b7 grep sys.argv</div></div>
-    <div class="snfrow" data-r="run"><div class="l">5 \u00b7 python2 exploit.py IP porta</div><div class="v" id="ch-run">se \u00e8 reverse shell: prima nc -lvnp 4444</div></div>
-    <div class="snfrow" data-r="shell"><div class="l">6 \u00b7 shell aperta</div><div class="v">sei dentro, ma come utente normale</div></div>
-    <div class="snfrow" data-r="priv"><div class="l">7 \u00b7 enumera + privilege escalation</div><div class="v" id="ch-flag">sudo -l / SUID / GTFOBins \u2192 root</div></div>
+    <div class="snfrow" data-r="scan"><div class="l">1 · nmap -sV -p-</div><div class="v">servizio e VERSIONE esatta: es. app web «UploadForm 2.1» sulla porta 80</div></div>
+    <div class="snfrow" data-r="ss"><div class="l">2 · searchsploit uploadform 2.1</div><div class="v">su Exploit-DB c'è: «UploadForm 2.1 - Arbitrary File Upload (RCE)»</div></div>
+    <div class="snfrow" data-r="copy"><div class="l">3 · searchsploit -m 50123</div><div class="v">copia l'exploit (il numero EDB-ID) nella tua cartella</div></div>
+    <div class="snfrow" data-r="read"><div class="l">4 · head exploit.py</div><div class="v">le istruzioni d'uso sono nei commenti in cima: quali argomenti vuole</div></div>
+    <div class="snfrow" data-r="run"><div class="l">5 · python3 exploit.py -u http://IP</div><div class="v" id="ch-run">lanciato con i parametri giusti indicati nel file</div></div>
+    <div class="snfrow" data-r="web"><div class="l">6 · trova la webshell</div><div class="v">l'exploit carica una shell e stampa l'URL: http://IP/uploads/sh.php</div></div>
+    <div class="snfrow" data-r="cmd"><div class="l">7 · esegui comandi</div><div class="v" id="ch-cmd">http://IP/uploads/sh.php?cmd=id → sei www-data</div></div>
+    <div class="snfrow" data-r="priv"><div class="l">8 · flag + privilege escalation</div><div class="v" id="ch-flag">user.txt · sudo -l / SUID / GTFOBins → root → root.txt</div></div>
   </div>
   <p class="cap"></p>
   <div class="bar">
@@ -506,14 +507,15 @@ function mountChain(stage, cfg){
   const on = r => { const e = q('[data-r="' + r + '"]'); if (e) e.classList.add('on'); AUDIO.pop(); };
   const setLev = (t, cls) => { lev.textContent = t; lev.className = 'esclev' + (cls ? ' ' + cls : ''); };
   const steps = [
-    async () => { setCap('Il viaggio completo di un CTF: da «so che c\u2019\u00e8 un servizio» fino a una shell di root. Sette gradini. Premi Avanti.'); },
-    async () => { setCap('Gradino 1 \u2014 ricognizione. nmap -sV guarda tutte le porte e ti dice il servizio e la VERSIONE esatta. Tutta la catena dipende da quel numero: vsftpd 2.3.4 \u00e8 bucabile, 2.3.5 no.'); on('scan'); },
-    async () => { setCap('Gradino 2 \u2014 il CVE. \u00c8 l\u2019identificativo della vulnerabilit\u00e0 nota di quella versione. Cerchi «vsftpd 2.3.4 cve» o guardi su exploit-db: scopri CVE-2011-2523, una backdoor.'); on('cve'); },
-    async () => { setCap('Gradino 3 \u2014 searchsploit. Cerca nella copia offline di Exploit-DB se per quella versione esiste gi\u00e0 un exploit pronto. -m per copiartelo nella cartella.'); on('ss'); },
-    async () => { setCap('Gradino 4 \u2014 non lanciarlo alla cieca: capisci che argomenti vuole. Leggi l\u2019header (head exploit.py), lancialo senza argomenti per vederne l\u2019uso, o cerca grep sys.argv nel codice. Di solito: IP del bersaglio ed eventuale porta.'); on('args'); },
-    async () => { setCap('Gradino 5 \u2014 esegui. L\u2019exploit \u00e8 in Python 2: python2 exploit.py IP porta. Se \u00e8 una reverse shell, apri PRIMA un listener con nc -lvnp 4444 e metti la TUA IP (tun0) nel file.'); on('run'); },
-    async () => { setCap('Gradino 6 \u2014 ci sei: l\u2019exploit ti apre una shell sulla macchina. Ma sei un utente normale: non puoi ancora leggere i file di root.'); on('shell'); setLev('Shell: utente normale', 'user'); },
-    async () => { setCap('Gradino 7 \u2014 da dentro riparte tutto: stabilizzi la shell, enumeri (sudo -l, SUID) e sali a root con GTFOBins. \u00c8 l\u2019animazione «Privilege escalation». Poi: cat /root/root.txt. Sempre solo su macchine palestra o autorizzate.'); on('priv'); q('#ch-flag').textContent = 'sudo -l / SUID / GTFOBins \u2192 root \u2192 cat /root/root.txt'; q('[data-r="priv"]').classList.add('clear'); setLev('Accesso: ROOT \u2713', 'root'); }
+    async () => { setCap("Il viaggio completo di un CTF: da «so che c'è un servizio» fino a una shell di root. Otto gradini. Premi Avanti."); },
+    async () => { setCap("Gradino 1 — identifica il servizio. nmap -sV -p- guarda tutte le porte e ti dà servizio e VERSIONE esatta. Tutta la catena dipende da quel numero: la 2.1 è bucabile, la 2.2 magari no."); on('scan'); },
+    async () => { setCap("Gradino 2 — cerca l'exploit. searchsploit cerca nella copia offline di Exploit-DB se per quel nome e quella versione esiste già un exploit pronto. Qui trova un «Arbitrary File Upload»: carichi un file ed esegui codice."); on('ss'); },
+    async () => { setCap("Gradino 3 — copialo. searchsploit -m 50123 copia l'exploit (il suo numero EDB-ID) nella tua cartella di lavoro, così puoi leggerlo e modificarlo prima di lanciarlo."); on('copy'); },
+    async () => { setCap("Gradino 4 — leggi le istruzioni. Mai lanciarlo alla cieca: apri l'inizio del file con head exploit.py. Nei commenti in cima c'è l'USO: quali argomenti vuole (di solito l'URL o l'IP del bersaglio) e cosa fa."); on('read'); },
+    async () => { setCap("Gradino 5 — lancialo coi parametri giusti. Qui vuole l'URL: python3 exploit.py -u http://IP. (Se invece fosse una reverse shell, apriresti PRIMA un listener nc -lvnp 4444 e metteresti la TUA IP tun0 nel file.)"); on('run'); },
+    async () => { setCap("Gradino 6 — trova la webshell. L'exploit carica un file .php sul server e ti stampa il suo URL, es. http://IP/uploads/sh.php. Quella pagina è la tua porta d'ingresso: esegue i comandi che le passi."); on('web'); setLev('Webshell caricata', 'user'); },
+    async () => { setCap("Gradino 7 — esegui comandi dalla webshell. Le passi il comando in un parametro: http://IP/uploads/sh.php?cmd=id. Ti risponde il server: sei dentro, di solito come utente www-data. Prova whoami, ls, cat."); on('cmd'); q('#ch-cmd').textContent = 'http://IP/uploads/sh.php?cmd=whoami → www-data'; },
+    async () => { setCap("Gradino 8 — flag e privilege escalation. Cerca la flag utente: find / -name user.txt 2>/dev/null, poi cat. Poi stabilizzi la shell, enumeri (sudo -l, SUID, GTFOBins) e sali a root → cat /root/root.txt. È l'animazione «Privilege escalation». Sempre solo su macchine palestra o autorizzate."); on('priv'); q('#ch-flag').textContent = 'user.txt → privesc → root → cat /root/root.txt'; q('[data-r="priv"]').classList.add('clear'); setLev('Accesso: ROOT ✓', 'root'); }
   ];
   const upd = () => { cnt.textContent = 'Passo ' + i + ' di ' + steps.length; nextBtn.textContent = i >= steps.length ? 'Fine' : 'Avanti'; };
   async function next(){ if (busy || i >= steps.length) return; busy = true; const id = run; await steps[i](); await AUDIO.idle(); if (id !== run) return; i++; busy = false; upd(); }
@@ -521,9 +523,10 @@ function mountChain(stage, cfg){
   function reset(){
     AUDIO.stop(); run++; busy = false; i = 0;
     stage.querySelectorAll('.snfrow').forEach(e => e.classList.remove('on','clear'));
-    q('#ch-flag').textContent = 'sudo -l / SUID / GTFOBins \u2192 root';
+    q('#ch-cmd').textContent = 'http://IP/uploads/sh.php?cmd=id → sei www-data';
+    q('#ch-flag').textContent = 'user.txt · sudo -l / SUID / GTFOBins → root → root.txt';
     setLev('Fuori dalla macchina', '');
-    setCap('Dal servizio alla shell di root, sette gradini. Premi \u00abAvanti\u00bb.'); upd();
+    setCap('Dal servizio alla shell di root, otto gradini. Premi «Avanti».'); upd();
   }
   nextBtn.onclick = next;
   q('#' + cfg.id + '-all').onclick = all;

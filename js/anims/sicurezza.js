@@ -51,7 +51,7 @@ ANIMS.push(
     mount: mountSniff
   },
   {
-    id:'exploit-flow', cat:'Sicurezza', title:'Dal servizio alla shell: il flusso di un CTF', summary:'nmap \u2192 CVE \u2192 searchsploit \u2192 exploit \u2192 shell \u2192 root', created:'21 novembre 2026',
+    id:'exploit-flow', cat:'Sicurezza', title:'Dal servizio alla shell: il flusso di un CTF', summary:'nmap -sV → searchsploit -m → leggi l’uso → lancia → webshell → flag → root', created:'21 novembre 2026',
     mount: mountChain
   },
   {
