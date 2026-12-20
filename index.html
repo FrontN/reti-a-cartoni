@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,60 +7,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/vault.css">
 </head>
 <body>
-<section class="landing" id="landing" aria-label="Copertina">
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Percorso di studio · cybersecurity</div>
-      <h1>Reti a cartoni</h1>
-      <p class="lead">Come funzionano davvero reti, web, sistemi operativi e sicurezza, spiegati con personaggi che si passano pacchetti. Un passo alla volta, con voci e narratore.</p>
-      <div class="bar">
-        <button class="ctl primary" id="go-first">Inizia dal primo</button>
-        <button class="ctl" id="go-index">Scegli un’animazione</button>
-      </div>
-      <div class="hsearch">
-        <input id="landing-search" type="search" placeholder="Cerca: nmap, DNS, porta 443, privilege escalation…" autocomplete="off" aria-label="Cerca nell'artefatto" aria-controls="search-results" aria-expanded="false">
-        <ul id="search-results" class="sresults" role="listbox" hidden></ul>
-      </div>
-      <div class="stats" id="stats"></div>
+<div class="ob" id="ob">
+  <!-- barra delle icone -->
+  <nav class="rib" aria-label="Strumenti">
+    <button id="r-lato" title="Esplora le note" aria-label="Mostra o nascondi l'elenco delle note"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    <button id="r-cerca" title="Cerca (Ctrl+K)" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button id="r-grafo" title="Vista grafo (Ctrl+G)" aria-label="Vista grafo"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8.2 7.2l7.5.6M7 8.3l1.4 7.3M16.6 10.1l-5.9 6.2"/></svg></button>
+    <button id="r-casa" title="Copertina" aria-label="Copertina"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg></button>
+    <span class="sp"></span>
+    <button id="r-caso" title="Una nota a caso" aria-label="Apri una nota a caso"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></button>
+  </nav>
+
+  <!-- esplora file -->
+  <aside class="lato" aria-label="Note">
+    <div class="vault">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6b4f"/><rect x="7" y="10" width="18" height="13" rx="2.5" fill="#FAC775" stroke="#1e2a22" stroke-width="1.4"/><path d="M7 11.5l9 6.5 9-6.5" fill="none" stroke="#1e2a22" stroke-width="1.4"/><circle cx="12.5" cy="19" r="1.2" fill="#1e2a22"/><circle cx="19.5" cy="19" r="1.2" fill="#1e2a22"/></svg>
+      <span><b>Reti a cartoni</b><small id="conta-note"></small></span>
     </div>
-    <div class="scene" id="hero-scene" aria-hidden="true"></div>
-  </div>
+    <div class="filtro"><input id="filtro" type="search" placeholder="Filtra le note…" autocomplete="off" aria-label="Filtra le note"></div>
+    <div class="albero" id="index"></div>
+  </aside>
 
-  <div>
-    <h2 class="sec-h">Le quattro aree</h2>
-    <div class="cats" id="cats"></div>
-  </div>
+  <!-- nota aperta -->
+  <section class="centro">
+    <div class="tab"><span class="crumb" id="crumb"></span><span class="sp"></span><button id="t-indietro" title="Indietro">←</button><button id="t-grafo">Grafo</button></div>
+    <div class="scorri" id="scorri">
+      <main id="player" aria-live="polite"></main>
+      <div class="destra-sotto solo-stretto" id="sotto"></div>
+    </div>
+  </section>
 
-  <div>
-    <h2 class="sec-h">Ultime aggiunte</h2>
-    <ul class="recent" id="recent"></ul>
-  </div>
-
-  <div class="how">
-    <div><b>Avanti, passo per passo</b><p>Ogni animazione è divisa in passi. Leggi la didascalia e vai avanti quando sei pronto.</p></div>
-    <div><b>Guarda tutto</b><p>Se vuoi solo ripassare, l’animazione scorre da sola dall’inizio alla fine.</p></div>
-    <div><b>Audio a scelta</b><p>Effetti, voci dei personaggi e narratore si accendono e spengono quando vuoi.</p></div>
-  </div>
-</section>
-
-<div class="wrap" id="app" hidden>
-  <header>
-    <button class="homebtn" id="go-home">← Copertina</button>
-    <h1>Reti a cartoni</h1>
-    <p>Le animazioni create in chat, raccolte in un solo posto e ordinate come un percorso di studio: reti, web, sistemi operativi e sicurezza.</p>
+  <!-- pannello di destra -->
+  <aside class="destra" aria-label="Collegamenti">
+    <h3>Grafo locale</h3>
+    <canvas id="mini" aria-label="Grafo delle note collegate a questa"></canvas>
+    <h3>Collegamenti in entrata</h3>
+    <ul id="in"></ul>
+    <h3>Collegamenti in uscita</h3>
+    <ul id="out"></ul>
+    <h3>Narratore</h3>
     <div class="voicebox">
       <label class="lab" for="voice-pick">Voce del narratore</label>
       <select id="voice-pick"><option>Caricamento voci…</option></select>
       <button class="ctl tog" id="voice-test">Prova la voce</button>
       <p class="vhint" id="voice-hint"></p>
     </div>
-  </header>
-  <div class="grid">
-    <nav id="index" aria-label="Indice delle animazioni"></nav>
-    <main id="player" aria-live="polite"></main>
+  </aside>
+</div>
+
+<!-- cerca (Ctrl+K) -->
+<div class="sopra" id="cerca" hidden>
+  <div class="cerca" role="dialog" aria-label="Cerca">
+    <input id="landing-search" type="search" placeholder="Cerca note, comandi o porte: nmap, DNS, 443…" autocomplete="off" aria-label="Cerca" aria-controls="search-results" aria-expanded="false">
+    <ul id="search-results" class="sresults" role="listbox" hidden></ul>
+    <div class="piede"><span>↑↓ per scegliere</span><span>Invio per aprire</span><span>Esc per chiudere</span></div>
   </div>
+</div>
+
+<!-- vista grafo -->
+<div class="grafo" id="grafo" hidden>
+  <div class="tab"><span class="crumb"><b>Vista grafo</b> · tutte le note e i loro collegamenti</span><span class="sp"></span><input id="g-cerca" type="search" placeholder="Evidenzia…" aria-label="Evidenzia le note"><button id="g-chiudi">Chiudi ✕</button></div>
+  <canvas id="g-tela" aria-label="Grafo di tutte le note"></canvas>
+  <div class="leg" id="g-leg"></div>
 </div>
 
 <script src="js/engine.js"></script>
@@ -72,5 +83,6 @@
 <script src="js/anims/programmazione.js"></script>
 <script src="js/anims/algoritmi.js"></script>
 <script src="js/app.js"></script>
+<script src="js/vault.js"></script>
 </body>
 </html>

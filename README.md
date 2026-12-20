@@ -6,7 +6,10 @@ Un sito di studio interattivo per imparare la **cybersecurity** (reti, web, sist
 
 Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto HTML, CSS e JavaScript puro (solo i font arrivano da Google Fonts).
 
-- **Copertina**: barra di ricerca globale (cerca argomenti, comandi o porte), le quattro aree e le ultime aggiunte.
+- **Come un vault di note**: a sinistra l'elenco delle note diviso per aree (come cartelle), al centro la nota aperta, a destra il grafo locale e i collegamenti in entrata e in uscita.
+- **Vista grafo** (Ctrl+G o l'icona a sinistra): tutte le note come pallini colorati per area, collegate tra loro. Trascina, ingrandisci, passa sopra per evidenziare, tocca per aprire.
+- **Cerca** (Ctrl+K): note, comandi e porte.
+- **Copertina**: le aree, le ultime aggiunte e i numeri del vault.
 - **Animazioni**: ogni concetto è un'animazione passo-passo, con "Guarda tutto", voci dei personaggi e narratore.
 - **Schede cercabili**: comandi Linux/Windows/Cisco e porte comuni, con ricerca interna.
 
@@ -15,7 +18,8 @@ Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto H
 ```
 index.html              La pagina: copertina + lettore, carica CSS e JS in ordine
 css/
-  styles.css            Tutto lo stile
+  styles.css            Stile delle animazioni e dei componenti
+  vault.css             Impaginazione «vault» e colori (bianco caldo con punta di verde)
 js/
   engine.js             Motore condiviso: grafica SVG, audio, voci, mountScene
                         e le animazioni generiche (strati, topologie, quiz)
@@ -26,14 +30,16 @@ js/
     web.js              Animazioni · Web
     sistemi.js          Animazioni · Sistemi operativi (+ Comandi Linux/Windows)
     sicurezza.js        Animazioni · Sicurezza
-  app.js                Ordine, indice, ricerca, copertina e avvio
+  app.js                Ordine delle note (ORDER), aree (CATS, CAT_INFO) e ricerca
+  vault.js              Interfaccia: esplora note, nota aperta, collegamenti, grafo locale,
+                        vista grafo, copertina e avvio
 ```
 
 I file JS sono `<script>` classici caricati in sequenza: condividono lo stesso
 scope globale. L'ordine di caricamento conta:
 
 ```
-engine.js → tools.js → anims/*.js → app.js
+engine.js → tools.js → anims/*.js → app.js → vault.js
 ```
 
 `engine.js` dichiara l'array globale `ANIMS`; ogni file in `anims/` ci aggiunge
@@ -49,6 +55,9 @@ la pagina.
    - o `mount:` con una funzione dedicata (vedi gli esempi in `tools.js`).
 3. Inserisci l'`id` nell'array `ORDER` dentro `js/app.js`, nella posizione
    in cui vuoi che compaia.
+4. I collegamenti si creano da soli: se nel testo di una nota compare il titolo
+   di un'altra (o la parte prima di «:»), le due note si collegano. Per aggiungerne
+   a mano: `links: ['dns', 'nat']` nella nota.
 
 ## Nota
 
