@@ -20,8 +20,7 @@ Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto H
 ```
 index.html              La pagina: copertina + lettore, carica CSS e JS in ordine
 img/
-  logo.svg              Logo Front’N (elenco delle note)
-  logo-slogan.svg       Logo con lo slogan (copertina)
+  logo.svg              Logo Front’N, senza sfondo (elenco delle note e copertina)
   icona.svg             Icona della scheda del browser
 css/
   styles.css            Stile delle animazioni e dei componenti
