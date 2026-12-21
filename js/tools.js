@@ -1,4 +1,4 @@
-/* Reti a cartoni — schede comandi/porte e animazioni di sicurezza (dati + funzioni mount) */
+/* Front’N — schede comandi/porte e animazioni di sicurezza (dati + funzioni mount) */
 const COMMANDS = [
   {g:'Dove sono e cosa c’è', c:'pwd', d:'Mostra la cartella in cui ti trovi ora (print working directory).', ex:'pwd'},
   {g:'Dove sono e cosa c’è', c:'ls', d:'Elenca i file della cartella. Con -l i dettagli, con -a anche i nascosti.', ex:'ls -la'},

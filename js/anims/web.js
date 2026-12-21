@@ -1,4 +1,4 @@
-/* Reti a cartoni — animazioni · Web */
+/* Front’N — animazioni · Web */
 ANIMS.push(
   {
     id:'burp', cat:'Web', title:'Burp Suite: intercetta e modifica', summary:'Il proxy che ferma, cambia e rispedisce le richieste web', created:'21 novembre 2026',

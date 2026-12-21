@@ -1,6 +1,8 @@
-# Reti a cartoni
+# Front’N
 
-Un sito di studio interattivo per imparare la **cybersecurity** (reti, web, sistemi operativi e sicurezza offensiva/difensiva), spiegato con animazioni a cartoni, voci e narratore. Nato come artefatto unico e qui diviso in più file, uno per area.
+> bringing the web to the forefront
+
+Un sito di studio interattivo per imparare la **cybersecurity** (reti, web, sistemi operativi e sicurezza offensiva/difensiva), spiegato con animazioni a cartoni, voci e narratore. Prima si chiamava «Reti a cartoni». Nato come artefatto unico e qui diviso in più file, uno per area.
 
 ## Come si usa
 
@@ -17,9 +19,13 @@ Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto H
 
 ```
 index.html              La pagina: copertina + lettore, carica CSS e JS in ordine
+img/
+  logo.svg              Logo Front’N (elenco delle note)
+  logo-slogan.svg       Logo con lo slogan (copertina)
+  icona.svg             Icona della scheda del browser
 css/
   styles.css            Stile delle animazioni e dei componenti
-  vault.css             Impaginazione «vault» e colori (bianco caldo con punta di verde)
+  vault.css             Impaginazione «vault» e colori (viola e azzurro del logo)
 js/
   engine.js             Motore condiviso: grafica SVG, audio, voci, mountScene
                         e le animazioni generiche (strati, topologie, quiz)

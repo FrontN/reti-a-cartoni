@@ -1,10 +1,11 @@
-/* Reti a cartoni — aspetto «vault»: barra delle icone, esplora file, nota al centro, collegamenti e grafo a destra.
-   Si carica dopo styles.css e ne sovrascrive solo l'impaginazione e i colori. Fondo bianco caldo con una punta di verde scuro. */
+/* Front’N — aspetto «vault»: barra delle icone, esplora file, nota al centro, collegamenti e grafo a destra.
+   Si carica dopo styles.css e ne sovrascrive solo l'impaginazione e i colori. Colori del logo Front’N: viola, azzurro e fondi chiari con una punta di viola. */
 :root,:root[data-theme="light"]{
-  /* bianco «sporco» che tende al verde scuro */
-  --bg:#f2f5f0; --panel:#f7f9f5; --card:#f9fbf7; --ink:#1e2a22; --muted:#5d6c61; --line:#d5ded1;
-  --accent:#2f6b4f; --accent-soft:#dcebe1; --bubble:#f9fbf7; --bubble-line:#9aa89d;
-  --side:#e7ede4; --side2:#dfe7dc; --hover:#d9e3d5; --rib:#dde5d9; color-scheme:light;
+  /* fondi chiari che tendono al viola del logo */
+  --bg:#f6f5fc; --panel:#faf9fe; --card:#fdfcff; --ink:#1c1640; --muted:#615c78; --line:#dedaf0;
+  --viola:#5b3df0; --azzurro:#2fe0ee;
+  --accent:#5236e0; --accent-soft:#e6e1fd; --bubble:#fdfcff; --bubble-line:#a49dc4;
+  --side:#eeebfa; --side2:#e5e1f6; --hover:#dfdaf5; --rib:#e5e1f7; color-scheme:light;
 }
 html,body{height:100%}
 body{padding:0!important;background:var(--bg);overflow:hidden}
@@ -21,9 +22,10 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 
 /* esplora file */
 .lato{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.vault{display:flex;align-items:center;gap:9px;padding:12px 14px 8px}
+.vault{display:flex;align-items:center;gap:9px;padding:14px 14px 12px;margin-bottom:8px;background:var(--viola)}
+.vault .logo{display:block;width:132px;height:auto;margin-bottom:7px}
 .vault b{font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.1}
-.vault small{display:block;font-size:11.5px;color:var(--muted)}
+.vault small{display:block;font-size:11.5px;color:#fff}
 .filtro{padding:4px 10px 8px}
 .filtro input{width:100%;font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .filtro input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
@@ -74,6 +76,8 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 
 /* home */
 .home h1{font-family:var(--f-display);font-weight:600;font-size:clamp(34px,5vw,48px);line-height:1.05;margin:6px 0 10px}
+.home .insegna{background:var(--viola);border-radius:14px;padding:clamp(28px,6vw,48px) 20px clamp(22px,5vw,38px);margin:10px 0 18px;line-height:0}
+.home .insegna img{display:block;width:min(420px,100%);height:auto;margin:0 auto}
 .home .lead{color:var(--muted);font-size:17px;max-width:56ch;margin:0 0 18px}
 .home .stats{margin:6px 0 22px}
 .home .scene{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0 24px}
@@ -97,7 +101,7 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 .grafo[hidden]{display:none!important}
 .grafo .tab{background:var(--card)}
 .grafo canvas{flex:1;display:block;width:100%;cursor:grab}
-.grafo .leg{position:absolute;left:12px;bottom:12px;background:rgba(249,251,247,.94);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;max-height:45vh;overflow:auto}
+.grafo .leg{position:absolute;left:12px;bottom:12px;background:rgba(253,252,255,.94);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;max-height:45vh;overflow:auto}
 .grafo .leg label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .grafo .leg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .grafo input[type=search]{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;width:200px}

@@ -1,4 +1,4 @@
-/* Reti a cartoni — animazioni */
+/* Front’N — animazioni */
 ANIMS.push(
   {
     id:"prog-glossaire", cat:"Programmazione", title:"Glossaire", summary:"Terms and definitions from Course 1", created:"30 novembre 2026",

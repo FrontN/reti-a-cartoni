@@ -1,10 +1,10 @@
-/* Reti a cartoni — interfaccia «vault»: esplora file, nota aperta, collegamenti, grafo locale e vista grafo.
+/* Front’N — interfaccia «vault»: esplora file, nota aperta, collegamenti, grafo locale e vista grafo.
    Usa i dati di engine.js (ANIMS, mountScene...) e di app.js (ORDER, CATS, CAT_INFO, dayKey, ricerca). */
 (function(){
 const $ = id => document.getElementById(id);
 const norm = t => (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const esc = t => (t || '').toString().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const col = c => (CAT_INFO[c] && CAT_INFO[c].c) || '#2f6b4f';
+const col = c => (CAT_INFO[c] && CAT_INFO[c].c) || '#5236E0';
 const mem = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('rac-v-' + k) || 'null'); localStorage.setItem('rac-v-' + k, JSON.stringify(v)); } catch(e) { return null; } };
 const NOTE = ANIMS;
 const PER_ID = Object.fromEntries(NOTE.map(a => [a.id, a]));
@@ -97,7 +97,7 @@ function apri(id, indietro){
   $('out').innerHTML = [...OUT[a.id]].map(voce).join('') || '<li class="vuoto">Nessun collegamento trovato.</li>';
   $('sotto').innerHTML = (IN[a.id].size ? `<h3>Collegamenti in entrata</h3><ul>${[...IN[a.id]].map(voce).join('')}</ul>` : '');
   albero(); grafoLocale();
-  document.title = a.title + ' · Reti a cartoni';
+  document.title = a.title + ' · Front’N';
   try { history.replaceState(null, '', '#' + a.id); } catch(e) {}
   $('scorri').scrollTop = 0;
 }
@@ -112,7 +112,7 @@ function casa(){
   const recenti = NOTE.map((a, k) => ({a, k})).sort((x, y) => dayKey(y.a.created) - dayKey(x.a.created) || y.k - x.k).slice(0, 6);
   $('player').innerHTML = `<div class="home">
     <div class="eyebrow">Percorso di studio · cybersecurity</div>
-    <h1>Reti a cartoni</h1>
+    <h1 class="insegna"><img src="img/logo-slogan.svg" alt="Front’N, bringing the web to the forefront" width="420" height="142"></h1>
     <p class="lead">Reti, web, sistemi operativi, sicurezza e programmazione, spiegati con personaggi che si passano pacchetti. Ogni nota è collegata alle altre: segui i collegamenti o apri il grafo.</p>
     <div class="bar"><button class="ctl primary" data-vai="${NOTE[0].id}">Inizia dalla prima</button><button class="ctl" id="h-cerca">Cerca (Ctrl+K)</button><button class="ctl" id="h-grafo">Apri il grafo</button></div>
     <div class="stats"><div><b>${NOTE.length}</b><span>note</span></div><div><b>${AREE.length}</b><span>aree</span></div><div><b>${ARCHI.length}</b><span>collegamenti</span></div><div><b>${passi}</b><span>passi</span></div></div>
@@ -127,7 +127,7 @@ function casa(){
   $('in').innerHTML = $('out').innerHTML = '<li class="vuoto">Apri una nota.</li>';
   $('sotto').innerHTML = '';
   scenaCasa(); grafoLocale();
-  document.title = 'Reti a cartoni';
+  document.title = 'Front’N';
   try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
 }
 function scenaCasa(){
@@ -155,19 +155,19 @@ function grafoLocale(){
   const dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
   c.width = W * dpr; c.height = H * dpr;
   const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  if (!attuale) { g.fillStyle = '#5d6c61'; g.font = '13px sans-serif'; g.textAlign = 'center'; g.fillText('Apri una nota per vedere i suoi collegamenti', W / 2, H / 2); c._nodi = []; return; }
+  if (!attuale) { g.fillStyle = '#615C78'; g.font = '13px sans-serif'; g.textAlign = 'center'; g.fillText('Apri una nota per vedere i suoi collegamenti', W / 2, H / 2); c._nodi = []; return; }
   const vicini = [...new Set([...OUT[attuale], ...IN[attuale]])].slice(0, 16);
   const nodi = [{id:attuale, x:W / 2, y:H / 2}].concat(vicini.map((id, k) => { const t = k / vicini.length * Math.PI * 2 - Math.PI / 2, r = Math.min(W, H) * .36; return {id, x:W / 2 + Math.cos(t) * r, y:H / 2 + Math.sin(t) * r}; }));
-  g.strokeStyle = '#b9c6b6'; g.lineWidth = 1;
+  g.strokeStyle = '#C3BCE2'; g.lineWidth = 1;
   nodi.slice(1).forEach(n => { g.beginPath(); g.moveTo(W / 2, H / 2); g.lineTo(n.x, n.y); g.stroke(); });
   nodi.forEach((n, k) => {
     g.beginPath(); g.arc(n.x, n.y, k ? 5 : 8, 0, Math.PI * 2); g.fillStyle = col(PER_ID[n.id].cat); g.fill();
-    if (!k) { g.lineWidth = 2.5; g.strokeStyle = '#1e2a22'; g.stroke(); g.lineWidth = 1; g.strokeStyle = '#b9c6b6'; }
+    if (!k) { g.lineWidth = 2.5; g.strokeStyle = '#1C1640'; g.stroke(); g.lineWidth = 1; g.strokeStyle = '#C3BCE2'; }
   });
-  g.fillStyle = '#1e2a22'; g.font = '11px sans-serif'; g.textAlign = 'center';
+  g.fillStyle = '#1C1640'; g.font = '11px sans-serif'; g.textAlign = 'center';
   const tutte = nodi.length <= 9;
   nodi.forEach((n, k) => { if (k && !tutte) return; const t = PER_ID[n.id].title; g.fillText(t.length > 22 ? t.slice(0, 21) + '…' : t, n.x, n.y + (k ? 16 : 22)); });
-  if (!tutte) { g.fillStyle = '#5d6c61'; g.fillText('Passa sopra o tocca un pallino', W / 2, H - 8); }
+  if (!tutte) { g.fillStyle = '#615C78'; g.fillText('Passa sopra o tocca un pallino', W / 2, H - 8); }
   c._nodi = nodi;
 }
 $('mini').addEventListener('mousemove', e => {
@@ -213,7 +213,7 @@ function disegnaGrafo(){
   ARCHI.forEach(([a, b]) => {
     if (!vis(a) || !vis(b)) return;
     const acceso = vicini && vicini.has(a) && vicini.has(b) && (a === sopra || b === sopra);
-    g.strokeStyle = acceso ? '#2f6b4f' : (vicini || trova ? 'rgba(150,165,150,.18)' : 'rgba(150,165,150,.45)');
+    g.strokeStyle = acceso ? '#5236E0' : (vicini || trova ? 'rgba(150,142,190,.18)' : 'rgba(150,142,190,.45)');
     g.lineWidth = acceso ? 1.6 : .8;
     const p = P(a), q = P(b); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
   });
@@ -223,9 +223,9 @@ function disegnaGrafo(){
     const spento = (vicini && !vicini.has(a.id)) || (trova && !trova.has(a.id));
     g.globalAlpha = spento ? .2 : 1;
     g.beginPath(); g.arc(p.x, p.y, r, 0, Math.PI * 2); g.fillStyle = col(a.cat); g.fill();
-    if (a.id === attuale) { g.lineWidth = 2; g.strokeStyle = '#1e2a22'; g.stroke(); }
+    if (a.id === attuale) { g.lineWidth = 2; g.strokeStyle = '#1C1640'; g.stroke(); }
     const etichetta = (vicini && vicini.has(a.id)) || (trova && trova.has(a.id)) || vista.k > 1.6 || (vista.k > .9 && grado(a.id) >= 8);
-    if (etichetta && !spento) { g.fillStyle = '#1e2a22'; g.font = (a.id === sopra ? 'bold ' : '') + '11.5px sans-serif'; g.textAlign = 'center'; g.fillText(a.title.length > 28 ? a.title.slice(0, 27) + '…' : a.title, p.x, p.y + r + 12); }
+    if (etichetta && !spento) { g.fillStyle = '#1C1640'; g.font = (a.id === sopra ? 'bold ' : '') + '11.5px sans-serif'; g.textAlign = 'center'; g.fillText(a.title.length > 28 ? a.title.slice(0, 27) + '…' : a.title, p.x, p.y + r + 12); }
     g.globalAlpha = 1;
   });
 }

@@ -1,4 +1,4 @@
-/* Reti a cartoni — animazioni · Reti */
+/* Front’N — animazioni · Reti */
 ANIMS.push(
   {
     id:'porte-comuni', cat:'Porte', title:'Porte comuni', summary:'Scheda cercabile: servizio, trasporto, numero', created:'17 novembre 2026',

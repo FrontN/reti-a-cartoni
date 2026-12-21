@@ -1,4 +1,4 @@
-/* Reti a cartoni — animazioni · Sistemi operativi */
+/* Front’N — animazioni · Sistemi operativi */
 ANIMS.push(
   {
     id:'comandi-linux', cat:'Comandi Linux', title:'Comandi Linux', summary:'Scheda cercabile, cresce col corso', created:'6 novembre 2026',

@@ -1,4 +1,4 @@
-/* Reti a cartoni — animazioni · Sicurezza */
+/* Front’N — animazioni · Sicurezza */
 ANIMS.push(
   {
     id:"sec-file-nascosti", cat:"Sicurezza", title:"File nascosti e steganografia: il video dello Yeti", summary:"Magic bytes, file poliglotta, escape ANSI e la checklist per un file sospetto", created:"6 dicembre 2026",

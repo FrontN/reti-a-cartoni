@@ -1,4 +1,4 @@
-/* Reti a cartoni — animazioni */
+/* Front’N — animazioni */
 ANIMS.push(
   {
     id:"algo-algorithme-factorielle", cat:"Algoritmi", title:"Algorithme Factorielle", summary:"In matematica, il fattoriale di un numero intero positivo $n$ \u00e8 il pro\u2026", created:"30 novembre 2026",

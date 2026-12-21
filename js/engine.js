@@ -1,4 +1,4 @@
-/* Reti a cartoni — motore condiviso: grafica, audio, voci, mountScene e animazioni generiche */
+/* Front’N — motore condiviso: grafica, audio, voci, mountScene e animazioni generiche */
 const ANIMS = [];
 
 
@@ -150,7 +150,7 @@ const VOICES = {
 try { VOICES.load(); speechSynthesis.addEventListener('voiceschanged', () => VOICES.load()); } catch(e) {}
 setTimeout(() => { if (!VOICES.list.length) VOICES.load(); }, 800);
 document.getElementById('voice-pick').onchange = e => { VOICES.chosen = VOICES.list.find(v => v.name === e.target.value) || VOICES.chosen; try { localStorage.setItem('rac-voice', VOICES.chosen ? VOICES.chosen.name : ''); } catch(err) {} };
-document.getElementById('voice-test').onclick = () => { AUDIO.stop(); AUDIO._say('Ciao! Sono il narratore di Reti a cartoni. Ora il pacchetto parte dal tuo computer.', 1, 1, true); };
+document.getElementById('voice-test').onclick = () => { AUDIO.stop(); AUDIO._say('Ciao! Sono il narratore di Front N. Ora il pacchetto parte dal tuo computer.', 1, 1, true); };
 
 const pitchOf = a => a.type === 'router' ? 0.7 : a.type === 'server' ? (a.color === 'purple' ? 1.2 : 0.95) : a.sleep ? 0.8 : a.color === 'teal' ? 1.55 : 1.3;
 
