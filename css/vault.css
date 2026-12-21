@@ -51,6 +51,14 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 .tab .crumb{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab .crumb b{color:var(--ink);font-weight:700}
 .tab .sp{flex:1}
+/* logo piccolo in alto: c'è solo in copertina, quando quello grande è uscito dalla vista */
+.ob .logino{display:none;width:auto;height:auto;padding:6px 4px;border:0;border-radius:6px;background:none;cursor:pointer;line-height:0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.ob .logino img{display:block;width:87px;height:auto}
+.tab.in-copertina .logino{display:block}
+.ob.logo-su .logino{opacity:1;visibility:visible;transform:none}
+.ob .logino:hover{background:none}
+.ob .logino:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ob .logino{transition:none}}
 .tab button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:5px 8px;border-radius:5px;cursor:pointer}
 .tab button:hover{background:var(--hover);color:var(--ink)}
 .tab .pul{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:36px;padding:0 13px;border:1px solid var(--bubble-line);border-radius:9px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:700;white-space:nowrap}
@@ -135,6 +143,7 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
   .rib,.centro{grid-column:1}
   .rib{flex-direction:row;justify-content:flex-start;padding:4px 8px;border-right:0;border-bottom:1px solid var(--line);gap:2px}
   .rib .sp{display:none}
+  .rib .logino{display:block;margin-left:auto}
   .lato{position:fixed;z-index:30;top:43px;bottom:0;left:0;width:min(86vw,320px);box-shadow:6px 0 24px rgba(0,0,0,.12)}
   .ob.senza-lato .lato{display:none}
   .ob:not(.senza-lato) .lato{display:flex}
