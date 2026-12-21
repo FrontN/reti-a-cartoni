@@ -11,7 +11,7 @@ Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto H
 - **Come un vault di note**: a sinistra l'elenco delle note diviso per aree (come cartelle), al centro la nota aperta, a destra il grafo locale e i collegamenti in entrata e in uscita.
 - **Vista grafo** (Ctrl+G o l'icona a sinistra): tutte le note come pallini colorati per area, collegate tra loro. Trascina, ingrandisci, passa sopra per evidenziare, tocca per aprire.
 - **Cerca** (Ctrl+K): note, comandi e porte.
-- **Copertina**: le aree e i numeri del vault.
+- **Copertina**: una scena animata scelta a caso, che cambia ogni 30 secondi e apre la sua nota con un clic, e le aree.
 - **Animazioni**: ogni concetto è un'animazione passo-passo, con "Guarda tutto", voci dei personaggi e narratore.
 - **Schede cercabili**: comandi Linux/Windows/Cisco e porte comuni, con ricerca interna.
 

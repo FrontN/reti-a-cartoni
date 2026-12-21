@@ -110,39 +110,65 @@ function casa(){
   if (distruggi) { try { distruggi(); } catch(e) {} distruggi = null; }
   attuale = null; storia.length = 0; albero();
   $('t-indietro').hidden = true; $('barra').classList.add('in-copertina');
-  const passi = NOTE.reduce((t, a) => t + (a.steps ? a.steps.length : 5), 0);
   $('player').innerHTML = `<div class="home">
-    <h1 class="insegna"><img src="img/logo.svg?v=20261221-7" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261221-8" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
-    <div class="scene" id="hero-scene" aria-hidden="true"></div>
-    <div class="stats"><div><b>${NOTE.length}</b><span>note</span></div><div><b>${AREE.length}</b><span>aree</span></div><div><b>${ARCHI.length}</b><span>collegamenti</span></div><div><b>${passi}</b><span>passi</span></div></div>
+    <button class="scene" id="hero-scene"></button>
     <h3>Le aree</h3>
     <div class="aree">${AREE.map(c => { const l = NOTE.filter(a => a.cat === c); return `<button data-vai="${l[0].id}"><b><span class="pt" style="background:${col(c)}"></span>${esc(c)}</b><span>${l.length} note · ${esc((CAT_INFO[c] || {}).ex || '')}</span></button>`; }).join('')}</div>
   </div>`;
-  $('crumb').innerHTML = '<b>Copertina</b>';
+  $('crumb').innerHTML = '';
   $('in').innerHTML = $('out').innerHTML = '<li class="vuoto">Apri una nota.</li>';
   $('sotto').innerHTML = '';
   scenaCasa(); grafoLocale();
   document.title = 'Front’N';
   try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
 }
+/* la scena in copertina: una nota a caso fra quelle animate, che cambia ogni mezzo minuto; il clic apre quella nota */
+const SCENE = NOTE.filter(a => a.actors && a.actors.length > 1);
+let mazzo = [], cambio = null;
+function pesca(){
+  if (!mazzo.length) {
+    const prima = $('hero-scene').dataset.vai;
+    mazzo = SCENE.filter(a => a.id !== prima);
+    for (let i = mazzo.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [mazzo[i], mazzo[j]] = [mazzo[j], mazzo[i]]; }
+  }
+  return mazzo.pop();
+}
 function scenaCasa(){
-  const box = $('hero-scene'); if (!box) return;
-  const attori = [{type:'computer', x:110}, {type:'router', x:340}, {type:'server', x:570}];
-  let svg = '<svg viewBox="0 30 680 280"><line x1="110" y1="258" x2="570" y2="258" stroke="#888780" stroke-width="3" stroke-linecap="round"/>';
-  attori.forEach((a, k) => { svg += '<g class="bob d' + k + '">' + DRAW[a.type](a) + '</g>'; });
-  svg += '<text class="th" x="110" y="290" text-anchor="middle">Il tuo PC</text><text class="th" x="340" y="290" text-anchor="middle">Router</text><text class="th" x="570" y="290" text-anchor="middle">Sito web</text>';
-  svg += '<g id="hero-pkt" transform="translate(110,140)"><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#FAC775" stroke="#854F0B" stroke-width="1.5"/><path d="M-20 -12 L0 3 L20 -12" fill="none" stroke="#854F0B" stroke-width="1.5"/><circle cx="-7" cy="6" r="2.5" fill="#412402"/><circle cx="7" cy="6" r="2.5" fill="#412402"/><path d="M-4 10 Q0 13 4 10" fill="none" stroke="#412402" stroke-width="1.5" stroke-linecap="round"/></g></svg>';
-  box.innerHTML = svg;
-  const pkt = $('hero-pkt');
-  if (reduce) { pkt.setAttribute('transform', 'translate(340,120)'); return; }
-  const t0 = performance.now();
-  (function f(now){
+  const box = $('hero-scene');
+  disegnaScena(box, pesca());
+  clearInterval(cambio);
+  cambio = setInterval(() => {
+    if (!document.body.contains(box)) { clearInterval(cambio); return; }
+    if (document.hidden || box.matches(':focus-visible')) return;
+    box.classList.add('cambia');
+    setTimeout(() => { disegnaScena(box, pesca()); box.classList.remove('cambia'); }, 300);
+  }, 30000);
+}
+function disegnaScena(box, n){
+  const xs = n.actors.map(a => a.x);
+  let svg = '<svg viewBox="0 30 680 280" aria-hidden="true">';
+  (n.zones || []).forEach(z => { svg += `<rect x="${z.x}" y="40" width="${z.w}" height="262" rx="12" fill="none" stroke="${z.color}" stroke-width="1.2" stroke-dasharray="6 5"/><text class="ts" x="${z.x + 14}" y="62">${z.label}</text>`; });
+  svg += `<line x1="${Math.min(...xs)}" y1="258" x2="${Math.max(...xs)}" y2="258" stroke="#888780" stroke-width="3" stroke-linecap="round"/>`;
+  n.actors.forEach((a, k) => { svg += `<g class="bob d${k % 4}">${DRAW[a.type](a)}</g><text class="th" x="${a.x}" y="286" text-anchor="middle">${a.name}</text>`; });
+  svg += '<g class="hero-pkt"><rect x="-20" y="-14" width="40" height="28" rx="4" fill="#FAC775" stroke="#854F0B" stroke-width="1.5"/><path d="M-20 -12 L0 3 L20 -12" fill="none" stroke="#854F0B" stroke-width="1.5"/><circle cx="-7" cy="6" r="2.5" fill="#412402"/><circle cx="7" cy="6" r="2.5" fill="#412402"/><path d="M-4 10 Q0 13 4 10" fill="none" stroke="#412402" stroke-width="1.5" stroke-linecap="round"/></g></svg>';
+  box.innerHTML = svg + `<span class="titolo">${esc(n.title)}</span>`;
+  box.dataset.vai = n.id;
+  box.setAttribute('aria-label', 'Apri la nota: ' + n.title);
+  const pkt = box.querySelector('.hero-pkt'), metti = (x, y) => pkt.setAttribute('transform', `translate(${x},${y})`);
+  /* la busta va da un personaggio all'altro e torna indietro */
+  const giro = xs.slice().sort((a, b) => a - b), tappe = giro.concat(giro.slice(1, -1).reverse());
+  metti(giro[0], 240);
+  if (reduce) return;
+  const t0 = performance.now(), DUR = 1900;
+  requestAnimationFrame(function f(now){
     if (!document.body.contains(pkt)) return;
-    const k = ((now - t0) / 4200) % 1, q = k < .5 ? k * 2 : 2 - k * 2, e = q < .5 ? 2*q*q : 1 - Math.pow(-2*q + 2, 2) / 2;
-    pkt.setAttribute('transform', 'translate(' + (110 + 460 * e) + ',' + (140 - Math.sin(e * Math.PI) * 34) + ')');
+    const t = Math.max(0, now - t0) / DUR, i = Math.floor(t) % tappe.length, k = Math.min((t % 1) / .75, 1), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+    const da = tappe[i], a = tappe[(i + 1) % tappe.length];
+    metti(da + (a - da) * e, 240 - Math.sin(k * Math.PI) * 34);
     requestAnimationFrame(f);
-  })(t0);
+  });
 }
 
 /* ------------------------------------------------------------------ grafo locale (nota + vicini) */
