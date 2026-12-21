@@ -82,8 +82,8 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 .home .insegna img{display:block;width:min(230px,70%);height:auto;margin:0 auto}
 .home .motto{margin:0 0 26px;text-align:center;font-size:14px;color:var(--muted)}
 .home .lead{color:var(--muted);font-size:17px;max-width:56ch;margin:0 0 18px}
-.home .stats{margin:6px 0 22px}
-.home .scene{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0 24px}
+.home .stats{margin:0 0 30px;justify-content:center;gap:16px clamp(12px,3.4vw,36px);text-align:center}
+.home .scene{border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0 22px}
 .home h3{font-family:var(--f-display);font-weight:500;font-size:19px;margin:26px 0 10px}
 .aree{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .aree button{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
@@ -91,7 +91,6 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 .aree b{display:flex;align-items:center;gap:8px;font-size:15px}
 .aree .pt{width:10px;height:10px;border-radius:3px}
 .aree span{font-size:13px;color:var(--muted)}
-.home .recent button{padding:10px 4px}
 
 /* sovrapposizioni: cerca e grafo */
 .sopra{position:fixed;inset:0;z-index:50;background:rgba(30,30,30,.28);display:flex;align-items:flex-start;justify-content:center;padding:10vh 14px 14px}
