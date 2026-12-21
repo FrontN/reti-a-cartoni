@@ -83,7 +83,7 @@ function apri(id, indietro){
   if (distruggi) { try { distruggi(); } catch(e) {} distruggi = null; }
   if (!indietro && attuale && attuale !== a.id) storia.push(attuale);
   attuale = a.id;
-  $('t-indietro').hidden = false; $('barra').classList.remove('in-copertina'); logoInBarra();
+  $('t-indietro').hidden = false; $('barra').classList.remove('in-copertina'); $('ob').classList.remove('logo-su');
   const p = $('player');
   const passi = Array.isArray(a.steps) ? a.steps.length : null;
   p.innerHTML = `<h2>${esc(a.title)}</h2>
@@ -111,7 +111,7 @@ function casa(){
   attuale = null; storia.length = 0; albero();
   $('t-indietro').hidden = true; $('barra').classList.add('in-copertina');
   $('player').innerHTML = `<div class="home">
-    <h1 class="insegna"><img src="img/logo.svg?v=20261221-10" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261221-11" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
     <button class="scene" id="hero-scene"></button>
     <h3>Le aree</h3>
@@ -125,15 +125,12 @@ function casa(){
   try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
 }
 /* quando il logo grande esce dalla vista, ne compare uno piccolo nella barra in alto */
-let guardia = null;
 function logoInBarra(){
-  if (guardia) { guardia.disconnect(); guardia = null; }
-  $('ob').classList.remove('logo-su');
   const img = document.querySelector('.home .insegna img');
-  if (!img || !window.IntersectionObserver) return;
-  guardia = new IntersectionObserver(v => { if (document.body.contains(img)) $('ob').classList.toggle('logo-su', !v[v.length - 1].isIntersecting); }, {root:$('scorri')});
-  guardia.observe(img);
+  $('ob').classList.toggle('logo-su', !!img && img.getBoundingClientRect().bottom <= $('scorri').getBoundingClientRect().top + 4);
 }
+$('scorri').addEventListener('scroll', logoInBarra, {passive:true});
+addEventListener('resize', logoInBarra);
 document.querySelectorAll('.logino').forEach(b => b.onclick = () => $('scorri').scrollTo({top:0, behavior:reduce ? 'auto' : 'smooth'}));
 
 /* la scena in copertina: una nota a caso fra quelle animate, che cambia ogni mezzo minuto; il clic apre quella nota */
@@ -331,5 +328,22 @@ if (matchMedia('(max-width:720px)').matches) $('ob').classList.add('senza-lato')
 /* ------------------------------------------------------------------ avvio */
 const inizio = (location.hash || '').slice(1);
 if (PER_ID[inizio]) apri(inizio); else casa();
+
+/* il telefono può tenere in memoria una copia vecchia del sito: all'apertura, e quando si torna sulla scheda,
+   si guarda se online c'è una versione nuova e in quel caso si ricarica (una volta sola per versione) */
+const VERS = (document.querySelector('script[src*="vault.js"]').src.match(/v=([\w-]+)/) || [])[1];
+async function aggiorna(){
+  if (document.hidden || !location.protocol.startsWith('http')) return;
+  try {
+    const r = await fetch(location.pathname, {cache:'no-store'}); if (!r.ok) return;
+    const v = ((await r.text()).match(/vault\.js\?v=([\w-]+)/) || [])[1];
+    if (!v || v === VERS || sessionStorage.getItem('rac-vers') === v) return;
+    sessionStorage.setItem('rac-vers', v);
+    await fetch(location.pathname + location.search, {cache:'reload'});
+    location.reload();
+  } catch(e) {}
+}
+aggiorna();
+document.addEventListener('visibilitychange', aggiorna);
 addEventListener('hashchange', () => { const id = (location.hash || '').slice(1); if (PER_ID[id] && id !== attuale) apri(id); });
 })();
