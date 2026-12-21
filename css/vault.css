@@ -12,6 +12,8 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 .ob{display:grid;grid-template-columns:44px 270px minmax(0,1fr) 300px;height:100vh;height:100dvh}
 .ob.senza-lato{grid-template-columns:44px 0 minmax(0,1fr) 300px}
 .ob.senza-lato .lato{display:none}
+/* ogni zona ha la sua colonna fissa: se una si chiude, le altre non si spostano al suo posto */
+.rib{grid-column:1}.lato{grid-column:2}.centro{grid-column:3}.destra{grid-column:4;min-width:0}
 
 /* barra delle icone */
 .rib{background:var(--rib);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0}
@@ -121,6 +123,7 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 .destra-sotto li button{border:1px solid var(--line);background:var(--card);border-radius:999px;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--ink)}
 @media (max-width:720px){
   .ob,.ob.senza-lato{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .rib,.centro{grid-column:1}
   .rib{flex-direction:row;justify-content:flex-start;padding:4px 8px;border-right:0;border-bottom:1px solid var(--line);gap:2px}
   .rib .sp{display:none}
   .lato{position:fixed;z-index:30;top:43px;bottom:0;left:0;width:min(86vw,320px);box-shadow:6px 0 24px rgba(0,0,0,.12)}

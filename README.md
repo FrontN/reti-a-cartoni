@@ -69,3 +69,7 @@ la pagina.
 Materiale di studio personale. Gli strumenti e le tecniche offensive (nmap,
 Burp, searchsploit, john/hashcat, privilege escalation, ecc.) vanno usati
 **solo su macchine di palestra o bersagli per cui si ha autorizzazione**.
+
+## Pubblicare una modifica
+
+I browser tengono in memoria CSS e JS per qualche minuto. Quando cambi un file, cambia anche il numero `?v=…` in `index.html` (cerca e sostituisci tutto): chi ricarica la pagina vede subito la versione nuova.

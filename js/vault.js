@@ -112,7 +112,7 @@ function casa(){
   const recenti = NOTE.map((a, k) => ({a, k})).sort((x, y) => dayKey(y.a.created) - dayKey(x.a.created) || y.k - x.k).slice(0, 6);
   $('player').innerHTML = `<div class="home">
     <div class="eyebrow">Percorso di studio · cybersecurity</div>
-    <h1 class="insegna"><img src="img/logo.svg" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261221-2" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
     <p class="lead">Reti, web, sistemi operativi, sicurezza e programmazione, spiegati con personaggi che si passano pacchetti. Ogni nota è collegata alle altre: segui i collegamenti o apri il grafo.</p>
     <div class="bar"><button class="ctl primary" data-vai="${NOTE[0].id}">Inizia dalla prima</button><button class="ctl" id="h-cerca">Cerca (Ctrl+K)</button><button class="ctl" id="h-grafo">Apri il grafo</button></div>
@@ -181,6 +181,8 @@ $('mini').addEventListener('click', e => {
   const n = (c._nodi || []).find(n => Math.hypot(n.x - x, n.y - y) < 12);
   if (n && n.id !== attuale) apri(n.id); else if (!n) apriGrafo();
 });
+/* si ridisegna quando cambia la sua larghezza (finestra, zoom, barra aperta o chiusa), così non viene stirato */
+if (window.ResizeObserver) { let largo = 0; new ResizeObserver(() => { const w = $('mini').clientWidth; if (w && w !== largo) { largo = w; grafoLocale(); } }).observe($('mini')); }
 addEventListener('resize', grafoLocale);
 
 /* ------------------------------------------------------------------ vista grafo (tutte le note) */
