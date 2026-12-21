@@ -111,9 +111,8 @@ function casa(){
   const passi = NOTE.reduce((t, a) => t + (a.steps ? a.steps.length : 5), 0);
   const recenti = NOTE.map((a, k) => ({a, k})).sort((x, y) => dayKey(y.a.created) - dayKey(x.a.created) || y.k - x.k).slice(0, 6);
   $('player').innerHTML = `<div class="home">
-    <h1 class="insegna"><img src="img/logo.svg?v=20261221-4" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261221-5" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
-    <div class="bar"><button class="ctl primary" data-vai="${NOTE[0].id}">Inizia dalla prima</button><button class="ctl" id="h-cerca">Cerca (Ctrl+K)</button><button class="ctl" id="h-grafo">Apri il grafo</button></div>
     <div class="stats"><div><b>${NOTE.length}</b><span>note</span></div><div><b>${AREE.length}</b><span>aree</span></div><div><b>${ARCHI.length}</b><span>collegamenti</span></div><div><b>${passi}</b><span>passi</span></div></div>
     <div class="scene" id="hero-scene" aria-hidden="true"></div>
     <h3>Le aree</h3>
@@ -121,7 +120,6 @@ function casa(){
     <h3>Ultime aggiunte</h3>
     <ul class="recent">${recenti.map(({a}) => `<li><button data-vai="${a.id}"><span class="t1">${esc(a.title)}</span><span class="t2">${esc(a.cat)} · ${esc(a.summary)}</span><span class="d">${esc((a.created || '').replace(' 2026', ''))}</span></button></li>`).join('')}</ul>
   </div>`;
-  $('h-cerca').onclick = apriCerca; $('h-grafo').onclick = apriGrafo;
   $('crumb').innerHTML = '<b>Copertina</b>';
   $('in').innerHTML = $('out').innerHTML = '<li class="vuoto">Apri una nota.</li>';
   $('sotto').innerHTML = '';
