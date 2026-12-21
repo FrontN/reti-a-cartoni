@@ -54,7 +54,8 @@ body{padding:0!important;background:var(--bg);overflow:hidden}
 /* logo piccolo in alto: c'è solo in copertina, quando quello grande è uscito dalla vista */
 .ob .logino{display:none;width:auto;height:auto;padding:6px 4px;border:0;border-radius:6px;background:none;cursor:pointer;line-height:0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
 .ob .logino img{display:block;width:87px;height:auto}
-.tab.in-copertina .logino{display:block}
+/* con l'elenco aperto il logo c'è già sopra l'elenco */
+.ob.senza-lato .tab.in-copertina .logino{display:block}
 .ob.logo-su .logino{opacity:1;visibility:visible;transform:none}
 .ob .logino:hover{background:none}
 .ob .logino:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
