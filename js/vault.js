@@ -83,6 +83,7 @@ function apri(id, indietro){
   if (distruggi) { try { distruggi(); } catch(e) {} distruggi = null; }
   if (!indietro && attuale && attuale !== a.id) storia.push(attuale);
   attuale = a.id;
+  $('t-indietro').hidden = false; $('barra').classList.remove('in-copertina');
   const p = $('player');
   const passi = Array.isArray(a.steps) ? a.steps.length : null;
   p.innerHTML = `<h2>${esc(a.title)}</h2>
@@ -107,10 +108,11 @@ $('t-indietro').onclick = () => { const id = storia.pop(); if (id) apri(id, true
 /* ------------------------------------------------------------------ copertina */
 function casa(){
   if (distruggi) { try { distruggi(); } catch(e) {} distruggi = null; }
-  attuale = null; albero();
+  attuale = null; storia.length = 0; albero();
+  $('t-indietro').hidden = true; $('barra').classList.add('in-copertina');
   const passi = NOTE.reduce((t, a) => t + (a.steps ? a.steps.length : 5), 0);
   $('player').innerHTML = `<div class="home">
-    <h1 class="insegna"><img src="img/logo.svg?v=20261221-6" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261221-7" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
     <div class="scene" id="hero-scene" aria-hidden="true"></div>
     <div class="stats"><div><b>${NOTE.length}</b><span>note</span></div><div><b>${AREE.length}</b><span>aree</span></div><div><b>${ARCHI.length}</b><span>collegamenti</span></div><div><b>${passi}</b><span>passi</span></div></div>
