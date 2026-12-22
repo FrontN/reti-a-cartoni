@@ -276,7 +276,6 @@ function mountCommands(stage, cfg){
     <input id="cmd-q" type="search" placeholder="Cerca un comando o cosa fa… (es. permessi, log, ip)" aria-label="Cerca comando">
     <span class="cmdcount" id="cmd-count"></span>
   </div>
-  <p class="lab" style="margin:0 0 4px">${DATA.length} comandi. Dimmi quali aggiungere dal tuo corso e li inserisco qui.</p>
   <div id="cmd-list"></div>`;
   const q = stage.querySelector('#cmd-q'), list = stage.querySelector('#cmd-list'), count = stage.querySelector('#cmd-count');
   function draw(){
