@@ -111,7 +111,7 @@ function casa(){
   attuale = null; storia.length = 0; albero();
   $('t-indietro').hidden = true; $('barra').classList.add('in-copertina');
   $('player').innerHTML = `<div class="home">
-    <h1 class="insegna"><img src="img/logo.svg?v=20261222-1" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261223-1" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
     <button class="scene" id="hero-scene"></button>
     <h3>Le aree</h3>
