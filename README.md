@@ -73,3 +73,7 @@ Burp, searchsploit, john/hashcat, privilege escalation, ecc.) vanno usati
 ## Pubblicare una modifica
 
 I browser tengono in memoria CSS e JS per qualche minuto. Quando cambi un file, cambia anche il numero `?v=…` in `index.html` (cerca e sostituisci tutto): chi ricarica la pagina vede subito la versione nuova.
+
+## Copyright
+
+Copyright © 2026 Front’N. Tutti i diritti riservati: vedi [`LICENSE`](LICENSE).
