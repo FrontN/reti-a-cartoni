@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Front’N</title>
+<meta name="description" content="I siti di Front’N">
+<meta name="theme-color" content="#f6f5fc">
+<link rel="icon" type="image/svg+xml" href="icona.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Le fasce sono tagliate come la diagonale della N del logo. Per aggiungere un sito: un altro <a class="fascia">. */
+:root{--ink:#1c1640;--carta:#f6f5fc;--taglio:clamp(48px,7vw,110px);--fessura:10px}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--carta);color:var(--ink);font:17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+header{padding:22px clamp(18px,3vw,40px) 20px}
+.logo{display:block}
+main{flex:1;display:flex;min-height:480px}
+.fascia{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;color:var(--testo);background:var(--fondo);text-decoration:none;
+  margin-left:calc(var(--fessura) - var(--taglio));padding:24px 12px 34px calc(var(--taglio) + 18px);
+  clip-path:polygon(0 0,calc(100% - var(--taglio)) 0,100% 100%,var(--taglio) 100%);transition:flex-grow .28s ease}
+.fascia:first-child{margin-left:0;padding-left:clamp(18px,3vw,40px);clip-path:polygon(0 0,calc(100% - var(--taglio)) 0,100% 100%,0 100%)}
+.fascia:last-child{clip-path:polygon(0 0,100% 0,100% 100%,var(--taglio) 100%)}
+.fascia svg{position:absolute;left:50%;top:41%;width:min(56%,230px);height:auto;transform:translate(-50%,-50%)}
+.fascia:first-child svg{left:44%}.fascia:last-child svg{left:54%}
+.fascia h2{font:600 clamp(28px,3vw,46px)/1 "Fredoka","Trebuchet MS",sans-serif}
+.fascia p{margin-top:9px;max-width:22ch;min-height:2.8em}
+.studio{--fondo:#5b3df0;--testo:#fff}
+.investment{--fondo:#213343;--testo:#fff}
+.cassa{--fondo:#2fe0ee;--testo:#1c1640}
+.guida{--fondo:#d9d1fb;--testo:#1c1640}
+.fascia:focus-visible{outline:none}
+.fascia:focus-visible h2{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+@media (hover:hover){.fascia:hover{flex-grow:1.22}}
+.fascia:focus-visible{flex-grow:1.22}
+.pacco{animation:viaggio 5s ease-in-out infinite alternate}
+@keyframes viaggio{from{transform:translate(0,0)}to{transform:translate(92px,-62px)}}
+footer{padding:14px 18px 18px;text-align:center;font-size:14px;color:#615c78}
+/* telefono: le fasce diventano righe, con lo stesso taglio */
+@media (max-width:760px){
+  :root{--taglio:30px;--fessura:8px}
+  main{flex-direction:column;min-height:560px}
+  .fascia,.fascia:first-child,.fascia:last-child{margin:calc(var(--fessura) - var(--taglio)) 0 0;padding:44px 40% 40px 20px;justify-content:center;min-height:150px;clip-path:polygon(0 0,100% var(--taglio),100% 100%,0 calc(100% - var(--taglio)))}
+  .fascia:first-child{margin-top:0;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - var(--taglio)))}
+  .fascia:last-child{clip-path:polygon(0 0,100% var(--taglio),100% 100%,0 100%)}
+  .fascia svg,.fascia:first-child svg,.fascia:last-child svg{left:auto;right:18px;top:53%;width:auto;height:min(68%,112px);transform:translateY(-50%)}
+  .fascia h2{font-size:31px}.fascia p{min-height:0;font-size:16px;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){.fascia{transition:none}.pacco{animation:none;transform:translate(46px,-31px)}}
+</style>
+</head>
+<body>
+<header><h1 style="font-size:0"><svg class="logo" width="171" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 903 190" role="img" aria-label="Front’N"><path fill="#1C1640" d="M17.7 182V-1.6H58.5V182ZM48.9 110V74.9H140.7V110ZM48.9 33.5V-1.6H144.8V33.5ZM162.2 182V55.6H202V182ZM202 112.6 185.4 99.6Q190.3 77.5 202 65.3Q213.7 53 234.5 53Q243.6 53 250.5 55.8Q257.4 58.5 262.6 64.2L238.9 94.1Q236.3 91.3 232.4 89.7Q228.5 88.1 223.6 88.1Q213.7 88.1 207.9 94.2Q202 100.4 202 112.6ZM333.3 184.9Q313.8 184.9 298.1 176.2Q282.4 167.4 273.3 152.4Q264.2 137.3 264.2 118.6Q264.2 99.8 273.3 85Q282.4 70.2 298 61.5Q313.6 52.8 333.3 52.8Q353.1 52.8 368.7 61.4Q384.3 69.9 393.4 84.9Q402.5 99.8 402.5 118.6Q402.5 137.3 393.4 152.4Q384.3 167.4 368.7 176.2Q353.1 184.9 333.3 184.9ZM333.3 148.7Q341.9 148.7 348.4 144.9Q354.9 141.2 358.4 134.3Q361.9 127.4 361.9 118.6Q361.9 109.7 358.3 103.1Q354.6 96.5 348.3 92.7Q341.9 88.9 333.3 88.9Q325 88.9 318.5 92.7Q312 96.5 308.4 103.2Q304.7 110 304.7 118.8Q304.7 127.4 308.4 134.3Q312 141.2 318.5 144.9Q325 148.7 333.3 148.7ZM500.5 182V110Q500.5 100.1 494.4 94Q488.3 87.9 478.9 87.9Q472.4 87.9 467.5 90.6Q462.5 93.3 459.7 98.4Q456.8 103.5 456.8 110L441.5 102.4Q441.5 87.6 448 76.4Q454.5 65.3 466.1 59.1Q477.6 53 492.2 53Q506.2 53 517 59.7Q527.8 66.3 534 77.2Q540.3 88.1 540.3 101.1V182ZM417 182V55.6H456.8V182ZM578.5 182V3.4H618.3V182ZM549.9 89.4V55.6H646.9V89.4Z"/><g transform="translate(737.1,0) scale(1.82)"><mask id="m" maskUnits="userSpaceOnUse" x="-1" y="-1" width="92" height="102"><rect x="-1" y="-1" width="92" height="102" fill="#fff"/><path d="M-6-10H22L96 110H68Z" fill="#000" stroke="#000" stroke-width="13"/></mask><path mask="url(#m)" d="M0 0H23V100H0ZM67 0H90V100H67Z" fill="#1C1640"/><path d="M0 0H28L90 100H62ZM-37 0H-11V23L-22 44H-37L-29 26H-37Z" fill="#5B3DF0"/></g></svg></h1></header>
+<main>
+<a class="fascia studio" href="/studio/">
+  <svg viewBox="0 0 200 170" aria-hidden="true" fill="none"><path d="M40 125L160 45M40 125L38 38M160 45L168 138" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="125" r="17" fill="#2fe0ee"/><circle cx="160" cy="45" r="17" fill="#2fe0ee"/><circle cx="38" cy="38" r="11" fill="#fff"/><circle cx="168" cy="138" r="11" fill="#fff"/>
+  <g class="pacco"><rect x="28" y="94" width="52" height="38" rx="7" fill="#fff" stroke="#1c1640" stroke-width="4"/><path d="M30 98l24 17 24-17" stroke="#1c1640" stroke-width="4" stroke-linejoin="round"/><circle cx="47" cy="120" r="2.6" fill="#1c1640"/><circle cx="61" cy="120" r="2.6" fill="#1c1640"/></g></svg>
+  <h2>Studio</h2><p>Note e animazioni di cybersecurity</p>
+</a>
+<a class="fascia investment" href="https://investment.frontn.net/">
+  <svg viewBox="10 14 74 68" aria-hidden="true" fill="none"><g transform="translate(18.0,18.5) scale(0.3516) translate(0,52.4)"><path d="M2,110 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="26" cy="110" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><ellipse cx="26" cy="110" rx="20" ry="5.6" stroke="#6E5423" stroke-width="1.2"/><path d="M57,110 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="110" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M57,97 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="97" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M57,84 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="84" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="84" rx="20" ry="5.6" stroke="#6E5423" stroke-width="1.2"/><path d="M112,110 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="110" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,97 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="97" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,84 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="84" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,71 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="71" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,58 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="58" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,45 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="45" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="45" rx="20" ry="5.6" stroke="#6E5423" stroke-width="1.2"/><path d="M16,92 L44,50 L78,68 L106,8 L136,30 L168,-30" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M0,-13 L9.5,5 H-9.5Z" transform="translate(168,-30) rotate(28.1) scale(1.6)" fill="#FFFFFF"/></g></svg>
+  <h2>Investment</h2><p>Crypto, azioni e patrimonio</p>
+</a>
+<a class="fascia cassa" href="https://cassa.frontn.net/">
+  <svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="#1c1640" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M72 62V10l9 6 9-6 9 6 9-6 9 6 9-6v52" fill="#fff"/><path d="M84 32h30M84 46h18"/><path d="M44 62h112l16 52H28z" fill="#5b3df0"/><path d="M60 78h14M92 78h14M124 78h14M56 96h16M92 96h16M127 96h16" stroke="#fff" stroke-width="8"/><rect x="20" y="114" width="160" height="44" rx="6" fill="#fff"/><path d="M84 136h32"/></svg>
+  <h2>Cassa</h2><p>Fine turno e fondo cassa</p>
+</a>
+<a class="fascia guida" href="https://guida.frontn.net/">
+  <svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="#1c1640" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 44C80 26 48 24 18 30v104c30-6 62-4 82 14 20-18 52-20 82-14V30c-30-6-62-4-82 14z" fill="#fff"/><path d="M100 44v104"/><path d="M38 56c16-2 30 0 43 7M38 78c16-2 30 0 43 7M38 100c16-2 30 0 43 7"/><path d="M138 20v62l13-11 13 11V22" fill="#5b3df0"/></svg>
+  <h2>Guida</h2><p>Il manuale della versione C, con password</p>
+</a>
+</main>
+<footer>© 2026 Front’N. Tutti i diritti riservati.</footer>
+</body>
+</html>
