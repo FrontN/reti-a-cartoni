@@ -2,7 +2,7 @@
 
 > bringing the web to the forefront
 
-Un sito di studio interattivo per imparare la **cybersecurity** (reti, web, sistemi operativi e sicurezza offensiva/difensiva), spiegato con animazioni a cartoni, voci e narratore. Prima si chiamava «Reti a cartoni». Sta su [frontn.net/studio](https://frontn.net/studio/); la pagina d'ingresso con tutti i siti, [frontn.net](https://frontn.net/), è in `home/`. Nato come artefatto unico e qui diviso in più file, uno per area.
+Un sito di studio interattivo per imparare la **cybersecurity** (reti, web, sistemi operativi e sicurezza offensiva/difensiva), spiegato con animazioni a cartoni, voci e narratore. Prima si chiamava «Reti a cartoni». Sta su [frontn.net/studio](https://frontn.net/studio/); la pagina d'ingresso, [frontn.net](https://frontn.net/), è in `home/`. Nato come artefatto unico e qui diviso in più file, uno per area.
 
 ## Come si usa
 
@@ -18,7 +18,7 @@ Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto H
 ## Struttura dei file
 
 ```
-home/                   La pagina d'ingresso di frontn.net: una fascia per ogni sito
+home/                   La pagina d'ingresso di frontn.net: una fascia per ogni sito pubblico
 index.html              La pagina: copertina + lettore, carica CSS e JS in ordine
 img/
   logo.svg              Logo Front’N, senza sfondo (elenco delle note e copertina)

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* Le fasce sono tagliate come la diagonale della N del logo. Per aggiungere un sito: un altro <a class="fascia">. */
-:root{--ink:#1c1640;--carta:#f6f5fc;--taglio:clamp(48px,7vw,110px);--fessura:10px}
+:root{--ink:#1c1640;--carta:#f6f5fc;--taglio:clamp(60px,11vw,190px);--fessura:10px}
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--carta);color:var(--ink);font:17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
 header{padding:22px clamp(18px,3vw,40px) 20px}
@@ -22,14 +22,12 @@ main{flex:1;display:flex;min-height:480px}
   clip-path:polygon(0 0,calc(100% - var(--taglio)) 0,100% 100%,var(--taglio) 100%);transition:flex-grow .28s ease}
 .fascia:first-child{margin-left:0;padding-left:clamp(18px,3vw,40px);clip-path:polygon(0 0,calc(100% - var(--taglio)) 0,100% 100%,0 100%)}
 .fascia:last-child{clip-path:polygon(0 0,100% 0,100% 100%,var(--taglio) 100%)}
-.fascia svg{position:absolute;left:50%;top:41%;width:min(56%,230px);height:auto;transform:translate(-50%,-50%)}
+.fascia svg{position:absolute;left:50%;top:41%;width:min(46%,300px);height:auto;transform:translate(-50%,-50%)}
 .fascia:first-child svg{left:44%}.fascia:last-child svg{left:54%}
 .fascia h2{font:600 clamp(28px,3vw,46px)/1 "Fredoka","Trebuchet MS",sans-serif}
 .fascia p{margin-top:9px;max-width:22ch;min-height:2.8em}
 .studio{--fondo:#5b3df0;--testo:#fff}
-.investment{--fondo:#213343;--testo:#fff}
 .cassa{--fondo:#2fe0ee;--testo:#1c1640}
-.guida{--fondo:#d9d1fb;--testo:#1c1640}
 .fascia:focus-visible{outline:none}
 .fascia:focus-visible h2{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
 @media (hover:hover){.fascia:hover{flex-grow:1.22}}
@@ -58,17 +56,9 @@ footer{padding:14px 18px 18px;text-align:center;font-size:14px;color:#615c78}
   <g class="pacco"><rect x="28" y="94" width="52" height="38" rx="7" fill="#fff" stroke="#1c1640" stroke-width="4"/><path d="M30 98l24 17 24-17" stroke="#1c1640" stroke-width="4" stroke-linejoin="round"/><circle cx="47" cy="120" r="2.6" fill="#1c1640"/><circle cx="61" cy="120" r="2.6" fill="#1c1640"/></g></svg>
   <h2>Studio</h2><p>Note e animazioni di cybersecurity</p>
 </a>
-<a class="fascia investment" href="https://investment.frontn.net/">
-  <svg viewBox="10 14 74 68" aria-hidden="true" fill="none"><g transform="translate(18.0,18.5) scale(0.3516) translate(0,52.4)"><path d="M2,110 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="26" cy="110" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><ellipse cx="26" cy="110" rx="20" ry="5.6" stroke="#6E5423" stroke-width="1.2"/><path d="M57,110 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="110" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M57,97 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="97" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M57,84 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="84" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><ellipse cx="81" cy="84" rx="20" ry="5.6" stroke="#6E5423" stroke-width="1.2"/><path d="M112,110 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="110" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,97 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="97" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,84 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="84" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,71 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="71" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,58 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="58" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><path d="M112,45 v9.5 a24,7.5 0 0 0 48,0 v-9.5Z" fill="#B8924A" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="45" rx="24" ry="7.5" fill="#E2CB93" stroke="#213343" stroke-width="2"/><ellipse cx="136" cy="45" rx="20" ry="5.6" stroke="#6E5423" stroke-width="1.2"/><path d="M16,92 L44,50 L78,68 L106,8 L136,30 L168,-30" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M0,-13 L9.5,5 H-9.5Z" transform="translate(168,-30) rotate(28.1) scale(1.6)" fill="#FFFFFF"/></g></svg>
-  <h2>Investment</h2><p>Crypto, azioni e patrimonio</p>
-</a>
 <a class="fascia cassa" href="https://cassa.frontn.net/">
   <svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="#1c1640" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M72 62V10l9 6 9-6 9 6 9-6 9 6 9-6v52" fill="#fff"/><path d="M84 32h30M84 46h18"/><path d="M44 62h112l16 52H28z" fill="#5b3df0"/><path d="M60 78h14M92 78h14M124 78h14M56 96h16M92 96h16M127 96h16" stroke="#fff" stroke-width="8"/><rect x="20" y="114" width="160" height="44" rx="6" fill="#fff"/><path d="M84 136h32"/></svg>
   <h2>Cassa</h2><p>Fine turno e fondo cassa</p>
-</a>
-<a class="fascia guida" href="https://guida.frontn.net/">
-  <svg viewBox="0 0 200 170" aria-hidden="true" fill="none" stroke="#1c1640" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M100 44C80 26 48 24 18 30v104c30-6 62-4 82 14 20-18 52-20 82-14V30c-30-6-62-4-82 14z" fill="#fff"/><path d="M100 44v104"/><path d="M38 56c16-2 30 0 43 7M38 78c16-2 30 0 43 7M38 100c16-2 30 0 43 7"/><path d="M138 20v62l13-11 13 11V22" fill="#5b3df0"/></svg>
-  <h2>Guida</h2><p>Il manuale della versione C, con password</p>
 </a>
 </main>
 <footer>© 2026 Front’N. Tutti i diritti riservati.</footer>
