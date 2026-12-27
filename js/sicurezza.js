@@ -36,8 +36,7 @@ ANIMS.push(
   },
   {
     id:'checklist-enum', cat:'Sicurezza', title:'Checklist di enumerazione', summary:'Il metodo passo-passo per le macchine palestra', created:'18 novembre 2026',
-    mount: mountChecklist
-  },
+    mount: mountChecklist, note: 'Quando ti senti perso, riparti dall’alto: l’ordine è sempre questo. Ogni macchina è uguale — guardi le porte, per ogni porta ti chiedi cosa farci, trovi una password, entri, provi a salire a root. Se ti blocchi, torna indietro di una fase. Per scegliere lo strumento giusto, usa la scheda «Exploitation: cosa ho trovato». Solo su macchine tue o palestra; le spunte restano su questo dispositivo.'
   {
     id:'exploit-map', cat:'Sicurezza', title:'Exploitation: cosa ho trovato, cosa uso', summary:'La tabella dall\'enumerazione allo strumento giusto', created:'22 novembre 2026',
     mount: mountExploitMap

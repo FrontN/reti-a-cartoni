@@ -705,15 +705,20 @@ const CHECKLIST = [
     ['Web: cerca pagine e cartelle nascoste','gobuster dir -u http://IP -w <wordlist>'],
     ['FTP (21): prova l’accesso anonymous','ftp IP'],
     ['SMB (445): elenca le condivisioni','smbclient -L //IP/'],
+    ['Posta (25/110/143/587): di solito è hMailServer o simili. Prima ti serve un nome utente, poi provi la password sulla casella','hydra -L utenti.txt -P rockyou.txt pop3://IP'],
     ['Altre porte: leggi il banner','nc IP <porta>'],
   ]},
   {g:'3 · Raccogli gli indizi', items:[
     ['Cerca nomi utente, password, file strani',''],
+    ['Fai una lista di possibili utenti dai nomi trovati (debby, d.wright, dwright…) e salvala in un file','nano utenti.txt'],
     ['I nomi della sfida sono suggerimenti su DOVE cercare',''],
     ['Rileggi le task: il flag è spesso un output già visto',''],
   ]},
   {g:'4 · Accesso', items:[
-    ['Entra con le credenziali trovate','ssh utente@IP'],
+    ['Linux: entra con le credenziali trovate','ssh utente@IP'],
+    ['Windows (5985 WinRM): entra da remoto','evil-winrm -i IP -u utente -p password'],
+    ['Windows (3389 RDP): desktop remoto','xfreerdp /u:utente /p:password /v:IP'],
+    ['Una password trovata vale ovunque: riprovala su SSH, SMB, posta, WinRM',''],
     ['Chi sei e cosa puoi fare','whoami ; id ; sudo -l'],
   ]},
   {g:'5 · Trova i flag', items:[
