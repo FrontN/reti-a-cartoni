@@ -154,6 +154,8 @@ document.getElementById('voice-test').onclick = () => { AUDIO.stop(); AUDIO._say
 
 const pitchOf = a => a.type === 'router' ? 0.7 : a.type === 'server' ? (a.color === 'purple' ? 1.2 : 0.95) : a.sleep ? 0.8 : a.color === 'teal' ? 1.55 : 1.3;
 
+// un id che comincia con una cifra (es. 2fa) va scritto con l'escape, altrimenti querySelector dà errore
+const perId = s => s.replace(/^#(\d)/, '#\\3$1 ');
 function mountScene(stage, cfg){
   const X = {}, PITCH = {};
   cfg.actors.forEach(a => { X[a.id] = a.x; PITCH[a.id] = pitchOf(a); });
@@ -194,7 +196,7 @@ function mountScene(stage, cfg){
 <div class="legend">${cfg.legend.map(k => `<span><i style="background:${COL[k]}"></i>${LEG[k]}</span>`).join('')}</div>`;
   stage.innerHTML = svg;
 
-  const q = s => stage.querySelector(s);
+  const q = s => stage.querySelector(perId(s));
   const pkt = q('.pkt'), pl = q('.pl'), pb = q('.pb'), lock = q('.lock'), cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next');
   let px = cfg.actors[0].x, busy = false, i = 0, run = 0;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
@@ -339,7 +341,7 @@ function mountLayers(stage, cfg){
   <button class="ctl tog" id="${cfg.id}-voice">Voci dei personaggi</button>
   <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
 </div>`;
-  const q = s => stage.querySelector(s);
+  const q = s => stage.querySelector(perId(s));
   const pkt = q('.pkt'), pl = q('.pl'), pb = q('.pb'), cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next'), rows = q('.rows');
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
   const L = () => LAYERS[mode];
@@ -524,7 +526,7 @@ function mountTopo(stage, cfg){
   <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
 </div>
 <div class="legend">${['ping','turn','drop'].map(k => `<span><i style="background:${COL[k]}"></i>${LEG[k]}</span>`).join('')}</div>`;
-  const q = s => stage.querySelector(s);
+  const q = s => stage.querySelector(perId(s));
   const pkt = q('.pkt'), pl = q('.pl'), pb = q('.pb'), cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next');
   const links = q('.links'), nodes = q('.nodes');
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
@@ -764,7 +766,7 @@ function mountSqli(stage, cfg){
     <button class="ctl tog" id="${cfg.id}-sfx">Effetti sonori</button>
     <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
   </div>`;
-  const q = s => stage.querySelector(s);
+  const q = s => stage.querySelector(perId(s));
   const cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next'), badge = q('#sq-badge');
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
   const setCap = t => { cap.textContent = t; AUDIO.narrate(t); };
@@ -825,7 +827,7 @@ function mountLfi(stage, cfg){
     <button class="ctl tog" id="${cfg.id}-sfx">Effetti sonori</button>
     <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
   </div>`;
-  const q = s => stage.querySelector(s);
+  const q = s => stage.querySelector(perId(s));
   const cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next'), badge = q('#lf-badge');
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
   const setCap = t => { cap.textContent = t; AUDIO.narrate(t); };
@@ -885,7 +887,7 @@ function mountSsti(stage, cfg){
     <button class="ctl tog" id="${cfg.id}-sfx">Effetti sonori</button>
     <button class="ctl tog" id="${cfg.id}-narr">Narratore</button>
   </div>`;
-  const q = s => stage.querySelector(s);
+  const q = s => stage.querySelector(perId(s));
   const cap = q('.cap'), cnt = q('.count'), nextBtn = q('#' + cfg.id + '-next'), badge = q('#st-badge');
   const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 250) : ms));
   const setCap = t => { cap.textContent = t; AUDIO.narrate(t); };

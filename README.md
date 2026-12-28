@@ -60,7 +60,7 @@ la pagina.
    - o i campi dati `actors` / `steps` (usa il motore `mountScene`),
    - o `mount:` con una funzione dedicata (vedi gli esempi in `tools.js`).
 3. Inserisci l'`id` nell'array `ORDER` dentro `js/app.js`, nella posizione
-   in cui vuoi che compaia.
+   in cui vuoi che compaia. Se lo dimentichi, la nota finisce in cima alla sua area.
 4. I collegamenti si creano da soli: se nel testo di una nota compare il titolo
    di un'altra (o la parte prima di «:»), le due note si collegano. Per aggiungerne
    a mano: `links: ['dns', 'nat']` nella nota.

@@ -39,6 +39,8 @@ NOTE.forEach(a => {
   const trovati = [];
   NOTE.forEach(b => {
     if (a === b) return;
+    // le note delle funzioni Python (get(), system(), machine()…) hanno nomi comuni: le collega solo chi parla di programmazione
+    if (b.cat === 'Programmazione' && /\(\)$/.test(b.title) && !['Programmazione', 'Algoritmi'].includes(a.cat)) return;
     const t = termini[b.id].filter(x => freq[x] <= 45).find(x => TESTO[a.id].includes(' ' + x + ' '));
     if (t) trovati.push([b.id, t.length]);
   });
@@ -98,7 +100,7 @@ function apri(id, indietro){
   $('out').innerHTML = [...OUT[a.id]].map(voce).join('') || '<li class="vuoto">Nessun collegamento trovato.</li>';
   $('sotto').innerHTML = (IN[a.id].size ? `<h3>Collegamenti in entrata</h3><ul>${[...IN[a.id]].map(voce).join('')}</ul>` : '');
   albero(); grafoLocale();
-  document.title = a.title + ' · Front’N';
+  document.title = a.title + ' · Front’N Studio';
   try { history.replaceState(null, '', '#' + a.id); } catch(e) {}
   $('scorri').scrollTop = 0;
 }
@@ -111,7 +113,7 @@ function casa(){
   attuale = null; storia.length = 0; albero();
   $('t-indietro').hidden = true; $('barra').classList.add('in-copertina');
   $('player').innerHTML = `<div class="home">
-    <h1 class="insegna"><img src="img/logo.svg?v=20261226-1" alt="Front’N" width="230" height="61"></h1>
+    <h1 class="insegna"><img src="img/logo.svg?v=20261228-1" alt="Front’N" width="230" height="61"></h1>
     <p class="motto" lang="en">bringing the web to the forefront</p>
     <button class="scene" id="hero-scene"></button>
     <h3>Le aree</h3>
@@ -121,7 +123,7 @@ function casa(){
   $('in').innerHTML = $('out').innerHTML = '<li class="vuoto">Apri una nota.</li>';
   $('sotto').innerHTML = '';
   scenaCasa(); grafoLocale(); logoInBarra();
-  document.title = 'Front’N';
+  document.title = 'Front’N Studio';
   try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
 }
 /* quando il logo grande esce dalla vista, ne compare uno piccolo nella barra in alto */
