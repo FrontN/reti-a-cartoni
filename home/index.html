@@ -34,11 +34,13 @@ main{flex:1;display:flex;min-height:480px}
 .fascia:focus-visible{flex-grow:1.22}
 .pacco{animation:viaggio 5s ease-in-out infinite alternate}
 @keyframes viaggio{from{transform:translate(0,0)}to{transform:translate(92px,-62px)}}
-/* Certificati: per aggiungerne uno, un altro <li> in cima alla lista. */
+/* Certificati: per aggiungerne uno, il PDF in certificati/ e un altro <li> in cima alla lista. */
 .certificati{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 40px;padding:26px clamp(18px,3vw,40px) 12px}
 .certificati h2{font:600 24px/1.1 "Fredoka","Trebuchet MS",sans-serif}
 .certificati ul{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:14px 40px;list-style:none;padding:0}
-.certificati b,.certificati span{display:block}
+.certificati a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:#5b3df0;text-decoration-thickness:2px;text-underline-offset:4px}
+.certificati a:hover,.certificati a:focus-visible{color:#5b3df0}
+.certificati span{display:block}
 .certificati span{font-size:15px;color:#615c78}
 footer{padding:14px 18px 18px;text-align:center;font-size:14px;color:#615c78}
 /* telefono: le fasce diventano righe, con lo stesso taglio */
@@ -70,9 +72,9 @@ footer{padding:14px 18px 18px;text-align:center;font-size:14px;color:#615c78}
 <section class="certificati" aria-labelledby="certificati">
   <h2 id="certificati">Certificati</h2>
   <ul>
-    <li><b>Advent of Cyber 2026</b><span>TryHackMe, gennaio 2027</span></li>
-    <li><b>Pre Security</b><span>TryHackMe, novembre 2026</span></li>
-    <li><b>Foundations of Cybersecurity</b><span>Google su Coursera, ottobre 2026</span></li>
+    <li><a href="certificati/advent-of-cyber-2026.pdf">Advent of Cyber 2026</a><span>TryHackMe, gennaio 2027</span></li>
+    <li><a href="certificati/pre-security.pdf">Pre Security</a><span>TryHackMe, novembre 2026</span></li>
+    <li><a href="certificati/foundations-of-cybersecurity.pdf">Foundations of Cybersecurity</a><span>Google su Coursera, ottobre 2026</span></li>
   </ul>
 </section>
 <footer>© 2026 Front’N. Tutti i diritti riservati.</footer>
