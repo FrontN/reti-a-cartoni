@@ -18,7 +18,7 @@ Apri **`index.html`** in un browser. Niente build, niente dipendenze: è tutto H
 ## Struttura dei file
 
 ```
-home/                   La pagina d'ingresso di frontn.net: una fascia per ogni sito pubblico
+home/                   La pagina d'ingresso di frontn.net: una fascia per ogni sito pubblico, più i certificati
 index.html              La pagina: copertina + lettore, carica CSS e JS in ordine
 img/
   logo.svg              Logo Front’N, senza sfondo (elenco delle note e copertina)

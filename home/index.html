@@ -34,6 +34,12 @@ main{flex:1;display:flex;min-height:480px}
 .fascia:focus-visible{flex-grow:1.22}
 .pacco{animation:viaggio 5s ease-in-out infinite alternate}
 @keyframes viaggio{from{transform:translate(0,0)}to{transform:translate(92px,-62px)}}
+/* Certificati: per aggiungerne uno, un altro <li> in cima alla lista. */
+.certificati{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 40px;padding:26px clamp(18px,3vw,40px) 12px}
+.certificati h2{font:600 24px/1.1 "Fredoka","Trebuchet MS",sans-serif}
+.certificati ul{display:flex;flex-wrap:wrap;gap:14px 40px;list-style:none;padding:0}
+.certificati b,.certificati span{display:block}
+.certificati span{font-size:15px;color:#615c78}
 footer{padding:14px 18px 18px;text-align:center;font-size:14px;color:#615c78}
 /* telefono: le fasce diventano righe, con lo stesso taglio */
 @media (max-width:760px){
@@ -61,6 +67,12 @@ footer{padding:14px 18px 18px;text-align:center;font-size:14px;color:#615c78}
   <h2>Cassa</h2><p>Fine turno e fondo cassa</p>
 </a>
 </main>
+<section class="certificati" aria-labelledby="certificati">
+  <h2 id="certificati">Certificati</h2>
+  <ul>
+    <li><b>Advent of Cyber 2026</b><span>TryHackMe, gennaio 2027</span></li>
+  </ul>
+</section>
 <footer>© 2026 Front’N. Tutti i diritti riservati.</footer>
 </body>
 </html>
